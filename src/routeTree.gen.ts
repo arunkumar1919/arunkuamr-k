@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GraphicDesignIndexRouteImport } from './routes/graphic-design.index'
 import { Route as EngineeringIndexRouteImport } from './routes/engineering.index'
 import { Route as EngineeringIdRouteImport } from './routes/engineering.$id'
 
@@ -22,6 +23,11 @@ const AboutRoute = AboutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GraphicDesignIndexRoute = GraphicDesignIndexRouteImport.update({
+  id: '/graphic-design/',
+  path: '/graphic-design/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EngineeringIndexRoute = EngineeringIndexRouteImport.update({
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/engineering/': typeof EngineeringIndexRoute
+  '/graphic-design/': typeof GraphicDesignIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/engineering': typeof EngineeringIndexRoute
+  '/graphic-design': typeof GraphicDesignIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,25 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/engineering/': typeof EngineeringIndexRoute
+  '/graphic-design/': typeof GraphicDesignIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/engineering/$id' | '/engineering/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/engineering/$id'
+    | '/engineering/'
+    | '/graphic-design/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/engineering/$id' | '/engineering'
-  id: '__root__' | '/' | '/about' | '/engineering/$id' | '/engineering/'
+  to: '/' | '/about' | '/engineering/$id' | '/engineering' | '/graphic-design'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/engineering/$id'
+    | '/engineering/'
+    | '/graphic-design/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +87,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   EngineeringIdRoute: typeof EngineeringIdRoute
   EngineeringIndexRoute: typeof EngineeringIndexRoute
+  GraphicDesignIndexRoute: typeof GraphicDesignIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -83,6 +104,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/graphic-design/': {
+      id: '/graphic-design/'
+      path: '/graphic-design'
+      fullPath: '/graphic-design/'
+      preLoaderRoute: typeof GraphicDesignIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/engineering/': {
@@ -107,6 +135,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   EngineeringIdRoute: EngineeringIdRoute,
   EngineeringIndexRoute: EngineeringIndexRoute,
+  GraphicDesignIndexRoute: GraphicDesignIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

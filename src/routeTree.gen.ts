@@ -9,12 +9,55 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as EducationRouteImport } from './routes/education'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GraphicDesignIndexRouteImport } from './routes/graphic-design.index'
 import { Route as EngineeringIndexRouteImport } from './routes/engineering.index'
+import { Route as GraphicDesignIdRouteImport } from './routes/graphic-design.$id'
 import { Route as EngineeringIdRouteImport } from './routes/engineering.$id'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -35,6 +78,11 @@ const EngineeringIndexRoute = EngineeringIndexRouteImport.update({
   path: '/engineering/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GraphicDesignIdRoute = GraphicDesignIdRouteImport.update({
+  id: '/graphic-design/$id',
+  path: '/graphic-design/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EngineeringIdRoute = EngineeringIdRouteImport.update({
   id: '/engineering/$id',
   path: '/engineering/$id',
@@ -44,14 +92,30 @@ const EngineeringIdRoute = EngineeringIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/owner': typeof OwnerRoute
+  '/skills': typeof SkillsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
+  '/graphic-design/$id': typeof GraphicDesignIdRoute
   '/engineering/': typeof EngineeringIndexRoute
   '/graphic-design/': typeof GraphicDesignIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/owner': typeof OwnerRoute
+  '/skills': typeof SkillsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
+  '/graphic-design/$id': typeof GraphicDesignIdRoute
   '/engineering': typeof EngineeringIndexRoute
   '/graphic-design': typeof GraphicDesignIndexRoute
 }
@@ -59,7 +123,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/owner': typeof OwnerRoute
+  '/skills': typeof SkillsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
+  '/graphic-design/$id': typeof GraphicDesignIdRoute
   '/engineering/': typeof EngineeringIndexRoute
   '/graphic-design/': typeof GraphicDesignIndexRoute
 }
@@ -68,16 +140,45 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/contact'
+    | '/dashboard'
+    | '/education'
+    | '/experience'
+    | '/owner'
+    | '/skills'
+    | '/testimonials'
     | '/engineering/$id'
+    | '/graphic-design/$id'
     | '/engineering/'
     | '/graphic-design/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/engineering/$id' | '/engineering' | '/graphic-design'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/dashboard'
+    | '/education'
+    | '/experience'
+    | '/owner'
+    | '/skills'
+    | '/testimonials'
+    | '/engineering/$id'
+    | '/graphic-design/$id'
+    | '/engineering'
+    | '/graphic-design'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/contact'
+    | '/dashboard'
+    | '/education'
+    | '/experience'
+    | '/owner'
+    | '/skills'
+    | '/testimonials'
     | '/engineering/$id'
+    | '/graphic-design/$id'
     | '/engineering/'
     | '/graphic-design/'
   fileRoutesById: FileRoutesById
@@ -85,13 +186,70 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  EducationRoute: typeof EducationRoute
+  ExperienceRoute: typeof ExperienceRoute
+  OwnerRoute: typeof OwnerRoute
+  SkillsRoute: typeof SkillsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   EngineeringIdRoute: typeof EngineeringIdRoute
+  GraphicDesignIdRoute: typeof GraphicDesignIdRoute
   EngineeringIndexRoute: typeof EngineeringIndexRoute
   GraphicDesignIndexRoute: typeof GraphicDesignIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -120,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EngineeringIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/graphic-design/$id': {
+      id: '/graphic-design/$id'
+      path: '/graphic-design/$id'
+      fullPath: '/graphic-design/$id'
+      preLoaderRoute: typeof GraphicDesignIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/engineering/$id': {
       id: '/engineering/$id'
       path: '/engineering/$id'
@@ -133,7 +298,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  EducationRoute: EducationRoute,
+  ExperienceRoute: ExperienceRoute,
+  OwnerRoute: OwnerRoute,
+  SkillsRoute: SkillsRoute,
+  TestimonialsRoute: TestimonialsRoute,
   EngineeringIdRoute: EngineeringIdRoute,
+  GraphicDesignIdRoute: GraphicDesignIdRoute,
   EngineeringIndexRoute: EngineeringIndexRoute,
   GraphicDesignIndexRoute: GraphicDesignIndexRoute,
 }

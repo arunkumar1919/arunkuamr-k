@@ -1,0 +1,87 @@
+import { createFileRoute } from "@tanstack/react-router";
+import profileImg from "@/assets/arunkumar-profile.jpeg";
+import { PageHeader } from "@/components/section";
+import { SITE, EDUCATION, EXPERIENCE } from "@/lib/site-config";
+import { GraduationCap, MapPin, Sparkles } from "lucide-react";
+
+export const Route = createFileRoute("/about")({
+  component: About,
+  head: () => ({ meta: [{ title: "About — Arunkumar K" }] }),
+});
+
+function About() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="About"
+        title={<>A builder of <span className="text-gradient-brand">spaces & stories.</span></>}
+        subtitle="I'm Arunkumar K — a civil engineering student, architectural designer, and freelance graphic designer based in Tamil Nadu, India."
+      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 pb-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div className="scroll-reveal">
+            <div className="glass overflow-hidden rounded-3xl">
+              <img src={profileImg} alt="Arunkumar K" className="w-full object-cover" />
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <InfoTile icon={<MapPin size={14} />} label="Based in" value={SITE.locationShort} />
+              <InfoTile icon={<GraduationCap size={14} />} label="Studying" value={`${EDUCATION.degree} · ${EDUCATION.expected}`} />
+            </div>
+          </div>
+
+          <div className="scroll-reveal space-y-6 text-[15px] leading-relaxed text-foreground/85">
+            <p>
+              My work lives at the intersection of two disciplines that usually sit in
+              separate rooms — the analytical precision of civil engineering and the
+              expressive intuition of visual design. I like operating in that overlap.
+            </p>
+            <p>
+              On the engineering side, I plan and document residential and commercial
+              projects — floor planning, working drawings, and detailed construction
+              documentation. In the visualization studio I build architectural renders,
+              interiors, and walkthroughs in Revit and AutoCAD.
+            </p>
+            <p>
+              As a graphic designer I work with brands — from packaging and identity to
+              social media and motion — most recently as a freelancer for{" "}
+              <span className="text-foreground">Bodilicious</span>. I care deeply about
+              typography, restraint, and the small details that separate "designed" from
+              "decorated".
+            </p>
+            <p className="text-gradient-brand font-display text-xl italic">
+              "Engineering Precision. Creative Expression."
+            </p>
+
+            <div className="glass mt-8 rounded-3xl p-6">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                <Sparkles size={12} /> Currently
+              </div>
+              <ul className="mt-4 space-y-3 text-sm">
+                {EXPERIENCE.map((e) => (
+                  <li key={e.role} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gradient-brand" />
+                    <span>
+                      <span className="font-medium text-foreground">{e.role}</span>{" "}
+                      <span className="text-muted-foreground">— {e.org}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function InfoTile({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="glass rounded-2xl p-4">
+      <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        {icon} {label}
+      </div>
+      <p className="mt-2 text-sm font-medium">{value}</p>
+    </div>
+  );
+}

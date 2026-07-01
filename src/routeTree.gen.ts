@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EngineeringIndexRouteImport } from './routes/engineering.index'
+import { Route as EngineeringIdRouteImport } from './routes/engineering.$id'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -28,34 +29,43 @@ const EngineeringIndexRoute = EngineeringIndexRouteImport.update({
   path: '/engineering/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngineeringIdRoute = EngineeringIdRouteImport.update({
+  id: '/engineering/$id',
+  path: '/engineering/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/engineering/$id': typeof EngineeringIdRoute
   '/engineering/': typeof EngineeringIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/engineering/$id': typeof EngineeringIdRoute
   '/engineering': typeof EngineeringIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/engineering/$id': typeof EngineeringIdRoute
   '/engineering/': typeof EngineeringIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/engineering/'
+  fullPaths: '/' | '/about' | '/engineering/$id' | '/engineering/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/engineering'
-  id: '__root__' | '/' | '/about' | '/engineering/'
+  to: '/' | '/about' | '/engineering/$id' | '/engineering'
+  id: '__root__' | '/' | '/about' | '/engineering/$id' | '/engineering/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EngineeringIdRoute: typeof EngineeringIdRoute
   EngineeringIndexRoute: typeof EngineeringIndexRoute
 }
 
@@ -82,12 +92,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EngineeringIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/engineering/$id': {
+      id: '/engineering/$id'
+      path: '/engineering/$id'
+      fullPath: '/engineering/$id'
+      preLoaderRoute: typeof EngineeringIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EngineeringIdRoute: EngineeringIdRoute,
   EngineeringIndexRoute: EngineeringIndexRoute,
 }
 export const routeTree = rootRouteImport

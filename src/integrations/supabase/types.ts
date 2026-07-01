@@ -14,16 +14,216 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string | null
+          subject: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          subject?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
+          subject?: string | null
+        }
+        Relationships: []
+      }
+      engineering_projects: {
+        Row: {
+          after_url: string | null
+          before_url: string | null
+          category: string
+          client: string | null
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          duration: string | null
+          gallery_urls: string[] | null
+          id: string
+          is_published: boolean
+          software_used: string[] | null
+          sort_order: number
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          after_url?: string | null
+          before_url?: string | null
+          category: string
+          client?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_urls?: string[] | null
+          id?: string
+          is_published?: boolean
+          software_used?: string[] | null
+          sort_order?: number
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          after_url?: string | null
+          before_url?: string | null
+          category?: string
+          client?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_urls?: string[] | null
+          id?: string
+          is_published?: boolean
+          software_used?: string[] | null
+          sort_order?: number
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      graphic_projects: {
+        Row: {
+          after_url: string | null
+          before_url: string | null
+          category: string
+          client: string | null
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          duration: string | null
+          gallery_urls: string[] | null
+          id: string
+          is_published: boolean
+          software_used: string[] | null
+          sort_order: number
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          after_url?: string | null
+          before_url?: string | null
+          category: string
+          client?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_urls?: string[] | null
+          id?: string
+          is_published?: boolean
+          software_used?: string[] | null
+          sort_order?: number
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          after_url?: string | null
+          before_url?: string | null
+          category?: string
+          client?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_urls?: string[] | null
+          id?: string
+          is_published?: boolean
+          software_used?: string[] | null
+          sort_order?: number
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          created_at: string
+          id: string
+          is_approved: boolean
+          name: string
+          rating: number
+          review: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          name: string
+          rating: number
+          review: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_approved?: boolean
+          name?: string
+          rating?: number
+          review?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +350,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner"],
+    },
   },
 } as const

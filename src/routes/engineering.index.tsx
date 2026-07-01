@@ -6,7 +6,7 @@ import { useEngineeringProjects } from "@/lib/data";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { ENGINEERING_CATEGORIES, ENGINEERING_SUBSKILLS } from "@/lib/site-config";
 
-export const Route = createFileRoute("/engineering")({
+export const Route = createFileRoute("/engineering/")({
   component: EngineeringList,
   head: () => ({ meta: [{ title: "Engineering — Arunkumar K" }] }),
 });

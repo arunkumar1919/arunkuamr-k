@@ -112,7 +112,8 @@ function Home() {
                       <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/70">
                         Available for work
                       </p>
-                      <p className="mt-1 font-display text-lg text-white">Tamil Nadu · India</p>
+                      <p className="mt-1 font-display text-lg text-white">Chennai · India</p>
+                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-white/60">Remote & On-site</p>
                     </div>
                     <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-glow" />
                   </div>
@@ -122,7 +123,7 @@ function Home() {
                 Civil · Architectural
               </span>
               <span className="glass absolute -right-6 bottom-16 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
-                Graphic · Motion
+                Graphic · Video
               </span>
             </div>
           </div>
@@ -163,9 +164,9 @@ function Home() {
               style={{ background: "radial-gradient(600px 260px at 80% 0%, color-mix(in oklab, #ef4444 40%, transparent), transparent 60%)" }}
             />
             <Palette className="text-[oklch(0.72_0.22_25)]" />
-            <h3 className="mt-5 text-2xl font-semibold">Graphic & Motion Design</h3>
+            <h3 className="mt-5 text-2xl font-semibold">Graphic Design</h3>
             <p className="mt-3 text-sm text-muted-foreground">
-              Brand identity, packaging, social media, and motion graphics. Photoshop · Canva · Video editing.
+              Brand identity, packaging, catalogues, social media, and video editing. Photoshop · Canva.
             </p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
               Explore work <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />

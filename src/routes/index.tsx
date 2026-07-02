@@ -97,13 +97,13 @@ function Home() {
           </div>
 
           <div className="relative scroll-reveal">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
-              <div className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl" />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md float-slow">
+              <div className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl pulse-glow" />
               <div className="glass-strong relative h-full w-full overflow-hidden rounded-[2.5rem]">
                 <img
                   src={profileImg}
                   alt="Arunkumar K"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-[1200ms] hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">

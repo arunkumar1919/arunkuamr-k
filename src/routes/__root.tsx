@@ -20,6 +20,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollRevealMount } from "@/components/scroll-reveal";
 import { CursorGlow } from "@/components/cursor-glow";
 import { FloatingContact } from "@/components/floating-contact";
+import { LoadingScreen } from "@/components/loading-screen";
 
 function NotFoundComponent() {
   return (
@@ -139,6 +140,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrandThemeProvider>
+        {!isOwnerArea && <LoadingScreen />}
         <ScrollProgress />
         <ScrollRevealMount />
         {!isOwnerArea && <CursorGlow />}

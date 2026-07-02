@@ -1,5 +1,17 @@
 import type { ReactNode } from "react";
 
+type Tone = "brand" | "accent" | "success";
+
+const toneVars: Record<Tone, string> = {
+  brand: "",
+  // Yellow + Black (skills, experience, education, testimonials)
+  accent:
+    "[--brand:oklch(0.86_0.17_92)] [--brand-2:oklch(0.78_0.19_70)] [--brand-foreground:oklch(0.12_0.01_260)]",
+  // Green + Black (contact)
+  success:
+    "[--brand:oklch(0.72_0.19_150)] [--brand-2:oklch(0.82_0.17_170)] [--brand-foreground:oklch(0.12_0.01_260)]",
+};
+
 export function Section({
   id,
   eyebrow,
@@ -7,6 +19,7 @@ export function Section({
   subtitle,
   children,
   className = "",
+  tone = "brand",
 }: {
   id?: string;
   eyebrow?: string;
@@ -14,9 +27,10 @@ export function Section({
   subtitle?: ReactNode;
   children: ReactNode;
   className?: string;
+  tone?: Tone;
 }) {
   return (
-    <section id={id} className={`relative py-24 sm:py-32 ${className}`}>
+    <section id={id} className={`relative py-24 sm:py-32 ${toneVars[tone]} ${className}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {(eyebrow || title || subtitle) && (
           <header className="scroll-reveal mb-14 max-w-3xl">
@@ -48,13 +62,15 @@ export function PageHeader({
   eyebrow,
   title,
   subtitle,
+  tone = "brand",
 }: {
   eyebrow?: string;
   title: ReactNode;
   subtitle?: ReactNode;
+  tone?: Tone;
 }) {
   return (
-    <div className="relative pt-36 pb-10 sm:pt-44">
+    <div className={`relative pt-36 pb-10 sm:pt-44 ${toneVars[tone]}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl scroll-reveal">
           {eyebrow && (

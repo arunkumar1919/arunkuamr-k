@@ -21,7 +21,7 @@ function GraphicList() {
   return (
     <>
       <PageHeader
-        eyebrow="Graphic · Motion · Video"
+        eyebrow="Graphic · Video"
         title={<>Brands, packaging & <span className="text-gradient-brand">visuals.</span></>}
         subtitle="Selected freelance and personal graphic design work — from identity systems to motion content."
       />

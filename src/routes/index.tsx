@@ -97,13 +97,13 @@ function Home() {
           </div>
 
           <div className="relative scroll-reveal">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
-              <div className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl" />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md float-slow">
+              <div className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl pulse-glow" />
               <div className="glass-strong relative h-full w-full overflow-hidden rounded-[2.5rem]">
                 <img
                   src={profileImg}
                   alt="Arunkumar K"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-[1200ms] hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
@@ -112,7 +112,8 @@ function Home() {
                       <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/70">
                         Available for work
                       </p>
-                      <p className="mt-1 font-display text-lg text-white">Tamil Nadu · India</p>
+                      <p className="mt-1 font-display text-lg text-white">Chennai · India</p>
+                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-white/60">Remote & On-site</p>
                     </div>
                     <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-glow" />
                   </div>
@@ -122,7 +123,7 @@ function Home() {
                 Civil · Architectural
               </span>
               <span className="glass absolute -right-6 bottom-16 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
-                Graphic · Motion
+                Graphic · Video
               </span>
             </div>
           </div>
@@ -163,9 +164,9 @@ function Home() {
               style={{ background: "radial-gradient(600px 260px at 80% 0%, color-mix(in oklab, #ef4444 40%, transparent), transparent 60%)" }}
             />
             <Palette className="text-[oklch(0.72_0.22_25)]" />
-            <h3 className="mt-5 text-2xl font-semibold">Graphic & Motion Design</h3>
+            <h3 className="mt-5 text-2xl font-semibold">Graphic Design</h3>
             <p className="mt-3 text-sm text-muted-foreground">
-              Brand identity, packaging, social media, and motion graphics. Photoshop · Canva · Video editing.
+              Brand identity, packaging, catalogues, social media, and video editing. Photoshop · Canva.
             </p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
               Explore work <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />

@@ -9,9 +9,12 @@ export function FloatingContact() {
         target="_blank"
         rel="noreferrer"
         aria-label="WhatsApp"
-        className="glass-strong pulse-glow flex h-12 w-12 items-center justify-center rounded-full text-foreground transition-transform hover:scale-105"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full text-white shadow-2xl transition-transform hover:scale-110"
+        style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
       >
-        <MessageCircle size={18} />
+        <span className="absolute inset-0 rounded-full animate-ping opacity-40" style={{ background: "#25D366" }} />
+        <span className="absolute inset-0 rounded-full opacity-60 blur-lg" style={{ background: "#25D366" }} />
+        <MessageCircle size={22} className="relative" />
       </a>
       <a
         href={SITE.instagramUrl}

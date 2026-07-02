@@ -16,7 +16,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
               Civil Engineer · Architectural Designer · Graphic Designer. Building precise
-              spaces and expressive brands from Tamil Nadu.
+              spaces and expressive brands from Chennai, Tamil Nadu.
             </p>
           </div>
 

@@ -30,15 +30,29 @@ function Contact() {
   }
 
   return (
-    <>
-      <PageHeader eyebrow="Contact" title={<>Let's build <span className="text-gradient-brand">something.</span></>} subtitle="Tell me about your project — engineering, architectural, or graphic design. I usually reply within 24 hours." />
-      <Section>
+    <div className="[--brand:oklch(0.72_0.19_150)] [--brand-2:oklch(0.82_0.17_170)] [--brand-foreground:oklch(0.12_0.01_260)]">
+      <PageHeader eyebrow="Contact" title={<>Let's build <span className="text-gradient-brand">something.</span></>} subtitle={`Based in ${SITE.location}. ${SITE.availability}. Typical reply within 24 hours.`} tone="success" />
+      <Section tone="success">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4">
+            <a
+              href={`https://wa.me/91${SITE.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-strong hover-lift scroll-reveal group relative flex items-center gap-4 overflow-hidden rounded-2xl p-5"
+            >
+              <span className="absolute -inset-px rounded-2xl bg-gradient-brand opacity-30 blur-md transition-opacity group-hover:opacity-60" />
+              <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-brand text-brand-foreground pulse-glow">
+                <MessageCircle size={20} />
+              </span>
+              <div className="relative">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Chat on WhatsApp</p>
+                <p className="text-sm font-semibold">+91 {SITE.whatsapp}</p>
+              </div>
+            </a>
             {[
               { icon: <Mail size={16} />, label: "Email", val: SITE.email, href: `mailto:${SITE.email}` },
               { icon: <Phone size={16} />, label: "Phone", val: SITE.phone, href: `tel:${SITE.phone}` },
-              { icon: <MessageCircle size={16} />, label: "WhatsApp", val: SITE.whatsapp, href: `https://wa.me/91${SITE.whatsapp}` },
               { icon: <Instagram size={16} />, label: "Instagram", val: `@${SITE.instagram}`, href: SITE.instagramUrl },
               { icon: <MapPin size={16} />, label: "Location", val: SITE.location, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery)}` },
             ].map((c) => (
@@ -68,8 +82,18 @@ function Contact() {
             </button>
           </form>
         </div>
+
+        <div className="scroll-reveal mt-10 glass overflow-hidden rounded-3xl">
+          <iframe
+            title="Chennai map"
+            src="https://www.google.com/maps?q=Chennai%2C+Tamil+Nadu%2C+India&output=embed"
+            className="h-[360px] w-full border-0 grayscale-[35%] contrast-110"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </Section>
-    </>
+    </div>
   );
 }
 

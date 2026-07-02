@@ -10,10 +10,10 @@ export const Route = createFileRoute("/education")({
 
 function Education() {
   return (
-    <>
-      <PageHeader eyebrow="Education" title={<>Academic <span className="text-gradient-brand">foundation.</span></>} />
+    <div className="[--brand:oklch(0.86_0.17_92)] [--brand-2:oklch(0.78_0.19_70)] [--brand-foreground:oklch(0.12_0.01_260)]">
+      <PageHeader eyebrow="Education" title={<>Academic <span className="text-gradient-brand">foundation.</span></>} tone="accent" />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 pb-24 grid gap-6">
-        <div className="glass scroll-reveal rounded-3xl p-8">
+        <div className="glass hover-lift scroll-reveal rounded-3xl p-8">
           <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <GraduationCap size={14} /> Degree
           </div>
@@ -21,7 +21,7 @@ function Education() {
           <p className="mt-1 text-muted-foreground">{EDUCATION.college}</p>
           <p className="mt-3 text-sm">Expected completion: <span className="text-foreground">{EDUCATION.expected}</span></p>
         </div>
-        <div className="glass scroll-reveal rounded-3xl p-8">
+        <div className="glass hover-lift scroll-reveal rounded-3xl p-8">
           <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <Award size={14} /> Certifications
           </div>
@@ -32,6 +32,6 @@ function Education() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

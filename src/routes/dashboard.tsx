@@ -32,24 +32,31 @@ function Dashboard() {
 
   return (
     <div className="min-h-screen pt-10 pb-20">
+      <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -left-20 top-10 h-[420px] w-[420px] rounded-full bg-gradient-brand opacity-15 blur-[120px] float-slow" />
+        <div className="absolute right-0 bottom-10 h-[420px] w-[420px] rounded-full opacity-15 blur-[120px] float-slow"
+          style={{ background: "radial-gradient(circle, var(--brand-2), transparent 60%)", animationDelay: "-4s" }} />
+      </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl">Owner Dashboard</h1>
+        <header className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:flex sm:flex-wrap sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl truncate">Owner Dashboard</h1>
             <p className="text-xs text-muted-foreground">Manage portfolio content, reviews, and inbox.</p>
           </div>
-          <div className="flex gap-2">
-            <Link to="/" className="rounded-full border border-white/10 px-4 py-2 text-xs">View site</Link>
-            <button onClick={signOut} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs">
+          <div className="flex shrink-0 gap-2">
+            <Link to="/" className="rounded-full border border-white/10 px-4 py-2 text-xs hover:bg-white/5">View site</Link>
+            <button onClick={signOut} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs hover:bg-white/5">
               <LogOut size={12} /> Sign out
             </button>
           </div>
         </header>
 
-        <div className="mb-6 flex flex-wrap gap-2">
+        <DashboardOverview onTab={setTab} />
+
+        <div className="mt-10 mb-6 flex flex-wrap gap-2">
           {(["engineering","graphic","reviews","messages"] as Tab[]).map((t) => (
             <button key={t} onClick={() => setTab(t)}
-              className={`rounded-full border px-4 py-1.5 text-xs capitalize ${tab === t ? "border-transparent bg-gradient-brand text-brand-foreground" : "border-white/10 text-muted-foreground"}`}>
+              className={`rounded-full border px-4 py-1.5 text-xs capitalize transition-all ${tab === t ? "border-transparent bg-gradient-brand text-brand-foreground shadow-lg" : "border-white/10 text-muted-foreground hover:bg-white/5"}`}>
               {t}
             </button>
           ))}
@@ -59,6 +66,96 @@ function Dashboard() {
         {tab === "graphic" && <ProjectsPanel kind="graphic" />}
         {tab === "reviews" && <ReviewsPanel />}
         {tab === "messages" && <MessagesPanel />}
+      </div>
+    </div>
+  );
+}
+
+function DashboardOverview({ onTab }: { onTab: (t: Tab) => void }) {
+  const engQ = useEngineeringProjects(false);
+  const gfxQ = useGraphicProjects(false);
+  const revQ = useAllReviews();
+  const msgQ = useContactMessages();
+
+  const eng = engQ.data ?? [];
+  const gfx = gfxQ.data ?? [];
+  const rev = revQ.data ?? [];
+  const msg = msgQ.data ?? [];
+  const pendingRev = rev.filter((r) => !r.is_approved).length;
+  const unreadMsg = msg.filter((m) => !m.is_read).length;
+
+  const stats = [
+    { k: "Engineering projects", v: eng.length, sub: `${eng.filter((p) => p.is_published).length} published` },
+    { k: "Graphic projects", v: gfx.length, sub: `${gfx.filter((p) => p.is_published).length} published` },
+    { k: "Reviews", v: rev.length, sub: pendingRev ? `${pendingRev} pending` : "All reviewed" },
+    { k: "Messages", v: msg.length, sub: unreadMsg ? `${unreadMsg} unread` : "Inbox clear" },
+  ];
+
+  const recentUploads = [...eng, ...gfx]
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+    .slice(0, 4);
+
+  return (
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.k} className="glass hover-lift rounded-3xl p-5" style={{ animationDelay: `${i * 80}ms` }}>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{s.k}</p>
+            <p className="mt-2 font-display text-3xl text-gradient-brand">{s.v}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{s.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="glass rounded-3xl p-5 lg:col-span-1">
+          <p className="mb-3 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Quick actions</p>
+          <div className="flex flex-col gap-2">
+            <button onClick={() => onTab("engineering")} className="rounded-2xl border border-white/10 px-4 py-2.5 text-left text-sm hover:bg-white/5">+ New engineering project</button>
+            <button onClick={() => onTab("graphic")} className="rounded-2xl border border-white/10 px-4 py-2.5 text-left text-sm hover:bg-white/5">+ New graphic project</button>
+            <button onClick={() => onTab("reviews")} className="rounded-2xl border border-white/10 px-4 py-2.5 text-left text-sm hover:bg-white/5">Moderate reviews {pendingRev ? `(${pendingRev})` : ""}</button>
+            <button onClick={() => onTab("messages")} className="rounded-2xl border border-white/10 px-4 py-2.5 text-left text-sm hover:bg-white/5">Read messages {unreadMsg ? `(${unreadMsg})` : ""}</button>
+          </div>
+        </div>
+
+        <div className="glass rounded-3xl p-5">
+          <p className="mb-3 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Recent uploads</p>
+          {recentUploads.length === 0 ? (
+            <p className="text-xs text-muted-foreground">No uploads yet.</p>
+          ) : (
+            <ul className="space-y-2">
+              {recentUploads.map((p) => (
+                <li key={p.id} className="flex items-center gap-3 text-sm">
+                  {p.thumbnail_url || p.cover_url ? (
+                    <img src={(p.thumbnail_url || p.cover_url) as string} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                  ) : (
+                    <span className="h-10 w-10 rounded-lg bg-white/5" />
+                  )}
+                  <span className="min-w-0 flex-1 truncate">{p.title}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="glass rounded-3xl p-5">
+          <p className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            <span>Recent messages</span>
+            <span className="normal-case tracking-normal text-muted-foreground">{unreadMsg} unread</span>
+          </p>
+          {msg.length === 0 ? (
+            <p className="text-xs text-muted-foreground">No messages yet.</p>
+          ) : (
+            <ul className="space-y-2 text-sm">
+              {msg.slice(0, 4).map((m) => (
+                <li key={m.id} className="flex items-center gap-2">
+                  <Mail size={12} className={m.is_read ? "text-muted-foreground" : "text-[color:var(--brand)]"} />
+                  <span className="truncate">{m.name} — <span className="text-muted-foreground">{m.subject || m.message.slice(0, 40)}</span></span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </div>
   );

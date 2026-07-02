@@ -16,38 +16,47 @@ function About() {
       <PageHeader
         eyebrow="About"
         title={<>A builder of <span className="text-gradient-brand">spaces & stories.</span></>}
-        subtitle="I'm Arunkumar K — a civil engineering student, architectural designer, and freelance graphic designer based in Tamil Nadu, India."
+        subtitle="I'm Arunkumar K — a civil engineering student, architectural designer, and freelance graphic designer based in Chennai, Tamil Nadu, India."
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pb-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="scroll-reveal">
-            <div className="glass overflow-hidden rounded-3xl">
+            <div className="glass overflow-hidden rounded-3xl float-slow">
               <img src={profileImg} alt="Arunkumar K" className="w-full object-cover" />
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <InfoTile icon={<MapPin size={14} />} label="Based in" value={SITE.locationShort} />
               <InfoTile icon={<GraduationCap size={14} />} label="Studying" value={`${EDUCATION.degree} · ${EDUCATION.expected}`} />
             </div>
+            <div className="mt-3 glass rounded-2xl p-4 text-xs text-muted-foreground">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 mr-2 align-middle pulse-glow" />
+              {SITE.availability}
+            </div>
           </div>
 
-          <div className="scroll-reveal space-y-6 text-[15px] leading-relaxed text-foreground/85">
+          <div className="scroll-reveal space-y-5 text-[15px] leading-relaxed text-foreground/85">
             <p>
-              My work lives at the intersection of two disciplines that usually sit in
-              separate rooms — the analytical precision of civil engineering and the
-              expressive intuition of visual design. I like operating in that overlap.
+              My work sits at the intersection of two disciplines that are rarely combined — the technical
+              precision of civil engineering and the creativity of visual design. I enjoy bridging these
+              worlds by creating solutions that are both functional and visually compelling.
             </p>
             <p>
-              On the engineering side, I plan and document residential and commercial
-              projects — floor planning, working drawings, and detailed construction
-              documentation. In the visualization studio I build architectural renders,
-              interiors, and walkthroughs in Revit and AutoCAD.
+              As a <span className="text-foreground">Civil Engineering Intern</span>, I contribute to
+              residential and commercial projects through space planning, floor planning, drafting,
+              construction documentation, and architectural visualization using AutoCAD, Revit, SketchUp,
+              Enscape, and D5 Render. I believe every successful project begins with thoughtful planning,
+              technical accuracy, and attention to detail.
             </p>
             <p>
-              As a graphic designer I work with brands — from packaging and identity to
-              social media and motion — most recently as a freelancer for{" "}
-              <span className="text-foreground">Bodilicious</span>. I care deeply about
-              typography, restraint, and the small details that separate "designed" from
-              "decorated".
+              Alongside engineering, I work as a <span className="text-foreground">freelance graphic
+              designer</span>, helping businesses build strong visual identities through branding,
+              packaging design, catalogues, social media creatives, and digital design. My design approach
+              focuses on clarity, creativity, and purposeful visual communication.
+            </p>
+            <p>
+              Whether I'm developing architectural drawings or designing brand experiences, my goal
+              remains the same: combining engineering precision with creative thinking to deliver
+              meaningful, high-quality work.
             </p>
             <p className="text-gradient-brand font-display text-xl italic">
               "Engineering Precision. Creative Expression."

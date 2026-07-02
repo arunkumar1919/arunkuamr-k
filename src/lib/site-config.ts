@@ -8,9 +8,10 @@ export const SITE = {
   whatsapp: "8072582553",
   instagram: "arun_kumar_57_",
   instagramUrl: "https://instagram.com/arun_kumar_57_",
-  location: "Padappai, Tambaram, Tamil Nadu, India",
-  locationShort: "Tamil Nadu, India",
-  mapsQuery: "Padappai, Tambaram, Tamil Nadu, India",
+  location: "Chennai, Tamil Nadu, India",
+  locationShort: "Chennai, Tamil Nadu",
+  availability: "Available for Remote & On-site Projects",
+  mapsQuery: "Chennai, Tamil Nadu, India",
 } as const;
 
 export const NAV = [
@@ -26,12 +27,12 @@ export const NAV = [
 ] as const;
 
 export const ENGINEERING_CATEGORIES = [
-  "Planning & Documentation",
+  "Planning & Drafting",
   "Visualization Studio",
 ] as const;
 
 export const ENGINEERING_SUBSKILLS = {
-  "Planning & Documentation": [
+  "Planning & Drafting": [
     "Floor Planning",
     "CAD Drafting",
     "Working Drawings",
@@ -54,12 +55,22 @@ export const GRAPHIC_CATEGORIES = [
   "Business Cards",
   "Catalogues",
   "Poster Design",
-  "Motion Graphics",
   "Video Editing",
 ] as const;
 
-export const CIVIL_SKILLS = ["AutoCAD", "Revit", "STAAD Pro", "QGIS"] as const;
-export const DESIGN_SKILLS = ["Photoshop", "Canva", "Video Editing", "Motion Graphics"] as const;
+export const CIVIL_SKILLS = [
+  { name: "AutoCAD", level: 90 },
+  { name: "Revit Architecture", level: 80 },
+  { name: "SketchUp", level: 90 },
+  { name: "Enscape", level: 95 },
+  { name: "D5 Render", level: 85 },
+] as const;
+
+export const DESIGN_SKILLS = [
+  { name: "Adobe Photoshop", level: 95 },
+  { name: "Canva", level: 95 },
+  { name: "Video Editing", level: 80 },
+] as const;
 
 export const EDUCATION = {
   college: "Saveetha Engineering College",
@@ -70,17 +81,17 @@ export const EDUCATION = {
 
 export const EXPERIENCE = [
   {
-    role: "Civil Engineering Intern",
+    role: "Civil Engineering Intern (Design)",
     org: "Atom Civil Engineers",
     kind: "Internship",
     description:
-      "Site documentation, drafting support, and coordination on active residential and commercial builds.",
+      "Worked on residential and commercial building projects, assisting with space planning, CAD drafting, working drawings, construction documentation, Revit modeling, and 3D architectural visualization. Supported design coordination and project documentation while developing BIM and 3D visualization workflows.",
   },
   {
     role: "Freelance Graphic Designer",
     org: "Bodilicious",
     kind: "Freelance",
     description:
-      "Brand identity, packaging, and social media content for a fitness lifestyle label.",
+      "Brand Catalogue Design, Packaging Design, and Brand Identity for a fitness lifestyle label.",
   },
 ] as const;

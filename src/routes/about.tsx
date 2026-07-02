@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import profileImg from "@/assets/arunkumar-profile.jpeg";
+import profileAsset from "@/assets/arunkumar-profile.jpeg.asset.json";
+const profileImg = profileAsset.url;
 import { PageHeader } from "@/components/section";
 import { SITE, EDUCATION, EXPERIENCE } from "@/lib/site-config";
 import { GraduationCap, MapPin, Sparkles } from "lucide-react";

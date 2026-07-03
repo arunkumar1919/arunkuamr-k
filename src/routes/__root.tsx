@@ -20,6 +20,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollRevealMount } from "@/components/scroll-reveal";
 import { CursorGlow } from "@/components/cursor-glow";
 import { FloatingContact } from "@/components/floating-contact";
+import { OwnerPortalButton } from "@/components/owner-portal-button";
 import { LoadingScreen } from "@/components/loading-screen";
 
 function NotFoundComponent() {
@@ -149,6 +150,7 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isOwnerArea && <FloatingContact />}
+        {!isOwnerArea && <OwnerPortalButton />}
         {!isOwnerArea && <SiteFooter />}
         <Toaster position="top-center" theme="dark" richColors closeButton />
       </BrandThemeProvider>

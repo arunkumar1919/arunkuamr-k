@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, Palette, Sparkles, Star } from "lucide-react";
-import profileAsset from "@/assets/arunkumar-profile.jpeg.asset.json";
+import profileAsset from "@/assets/profile-photo.png.asset.json";
 const profileImg = profileAsset.url;
 import { SITE } from "@/lib/site-config";
 import { Section } from "@/components/section";

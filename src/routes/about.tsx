@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import profileAsset from "@/assets/arunkumar-profile.jpeg.asset.json";
+import profileAsset from "@/assets/profile-photo.png.asset.json";
 const profileImg = profileAsset.url;
 import { PageHeader } from "@/components/section";
 import { SITE, EDUCATION, EXPERIENCE } from "@/lib/site-config";

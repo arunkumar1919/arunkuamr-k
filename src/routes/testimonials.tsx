@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/testimonials")({
   component: Testimonials,
-  head: () => ({ meta: [{ title: "Testimonials — Arunkumar K" }] }),
+  head: () => ({ meta: [{ title: "Client Feedback — Arunkumar K" }] }),
 });
 
 function Testimonials() {
@@ -31,7 +31,7 @@ function Testimonials() {
 
   return (
     <div className="[--brand:oklch(0.86_0.17_92)] [--brand-2:oklch(0.78_0.19_70)] [--brand-foreground:oklch(0.12_0.01_260)]">
-      <PageHeader eyebrow="Testimonials" title={<>Kind words from <span className="text-gradient-brand">clients.</span></>} subtitle="Reviews are moderated before appearing publicly." tone="accent" />
+      <PageHeader eyebrow="Client Feedback" title={<>Kind words from <span className="text-gradient-brand">clients.</span></>} subtitle="Reviews are moderated before appearing publicly." tone="accent" />
       <Section tone="accent">
         {q.isLoading ? (
           <div className="glass rounded-3xl p-10 text-center text-sm text-muted-foreground">Loading…</div>

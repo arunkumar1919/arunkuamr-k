@@ -10,7 +10,7 @@ export const SITE = {
   instagramUrl: "https://instagram.com/arun_kumar_57_",
   location: "Chennai, Tamil Nadu, India",
   locationShort: "Chennai, Tamil Nadu",
-  availability: "Available for Remote & On-site Projects",
+  availability: "Based in Chennai, Tamil Nadu, India",
   mapsQuery: "Chennai, Tamil Nadu, India",
 } as const;
 
@@ -22,7 +22,7 @@ export const NAV = [
   { to: "/skills", label: "Skills" },
   { to: "/experience", label: "Experience" },
   { to: "/education", label: "Education" },
-  { to: "/testimonials", label: "Testimonials" },
+  { to: "/testimonials", label: "Client Feedback" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

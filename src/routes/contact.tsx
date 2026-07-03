@@ -83,15 +83,6 @@ function Contact() {
           </form>
         </div>
 
-        <div className="scroll-reveal mt-10 glass overflow-hidden rounded-3xl">
-          <iframe
-            title="Chennai map"
-            src="https://www.google.com/maps?q=Chennai%2C+Tamil+Nadu%2C+India&output=embed"
-            className="h-[360px] w-full border-0 grayscale-[35%] contrast-110"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
       </Section>
     </div>
   );

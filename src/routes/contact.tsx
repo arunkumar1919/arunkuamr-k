@@ -31,7 +31,7 @@ function Contact() {
 
   return (
     <div className="[--brand:oklch(0.72_0.19_150)] [--brand-2:oklch(0.82_0.17_170)] [--brand-foreground:oklch(0.12_0.01_260)]">
-      <PageHeader eyebrow="Contact" title={<>Let's build <span className="text-gradient-brand">something.</span></>} subtitle={`Based in ${SITE.location}. ${SITE.availability}. Typical reply within 24 hours.`} tone="success" />
+      <PageHeader eyebrow="Contact" title={<>Let's build <span className="text-gradient-brand">something.</span></>} subtitle={`${SITE.availability}. Typical reply within 24 hours.`} tone="success" />
       <Section tone="success">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4">

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/testimonials")({
   component: Testimonials,
-  head: () => ({ meta: [{ title: "Testimonials — Arunkumar K" }] }),
+  head: () => ({ meta: [{ title: "Client Feedback — Arunkumar K" }] }),
 });
 
 function Testimonials() {

@@ -98,31 +98,17 @@ function Home() {
 
           <div className="relative scroll-reveal">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-md float-slow">
-              <div className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-3xl pulse-glow" />
-              <div className="glass-strong relative h-full w-full overflow-hidden rounded-[2.5rem]">
-                <img
-                  src={profileImg}
-                  alt="Arunkumar K"
-                  className="h-full w-full object-cover transition-transform duration-[1200ms] hover:scale-105"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/70">
-                        Available for work
-                      </p>
-                      <p className="mt-1 font-display text-lg text-white">Chennai · India</p>
-                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-white/60">Remote & On-site</p>
-                    </div>
-                    <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-glow" />
-                  </div>
-                </div>
-              </div>
-              <span className="glass absolute -left-6 top-8 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
+              <div className="absolute inset-8 -z-10 rounded-full bg-gradient-brand opacity-40 blur-3xl pulse-glow" />
+              <div className="absolute inset-16 -z-10 rounded-full bg-[oklch(var(--brand-2))] opacity-30 blur-3xl" />
+              <img
+                src={profileImg}
+                alt="Arunkumar K"
+                className="relative h-full w-full object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)] transition-transform duration-[1200ms] hover:scale-[1.03]"
+              />
+              <span className="glass absolute -left-2 top-8 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
                 Civil · Architectural
               </span>
-              <span className="glass absolute -right-6 bottom-16 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
+              <span className="glass absolute -right-2 bottom-16 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
                 Graphic · Video
               </span>
             </div>

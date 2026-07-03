@@ -21,16 +21,13 @@ function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pb-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="scroll-reveal">
-            <div className="glass overflow-hidden rounded-3xl float-slow">
-              <img src={profileImg} alt="Arunkumar K" className="w-full object-cover" />
+            <div className="relative aspect-[4/5] w-full float-slow">
+              <div className="absolute inset-8 -z-10 rounded-full bg-gradient-brand opacity-40 blur-3xl pulse-glow" />
+              <img src={profileImg} alt="Arunkumar K" className="relative h-full w-full object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]" />
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <InfoTile icon={<MapPin size={14} />} label="Based in" value={SITE.locationShort} />
               <InfoTile icon={<GraduationCap size={14} />} label="Studying" value={`${EDUCATION.degree} · ${EDUCATION.expected}`} />
-            </div>
-            <div className="mt-3 glass rounded-2xl p-4 text-xs text-muted-foreground">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 mr-2 align-middle pulse-glow" />
-              {SITE.availability}
             </div>
           </div>
 

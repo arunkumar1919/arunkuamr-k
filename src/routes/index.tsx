@@ -214,9 +214,9 @@ function Home() {
         </div>
       </Section>
 
-      {/* TESTIMONIALS */}
+      {/* CLIENT FEEDBACK */}
       <Section
-        eyebrow="Testimonials"
+        eyebrow="Client Feedback"
         title="What clients & collaborators say"
       >
         {featuredReviews.length === 0 ? (

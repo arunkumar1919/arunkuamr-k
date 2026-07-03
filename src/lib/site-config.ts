@@ -22,7 +22,7 @@ export const NAV = [
   { to: "/skills", label: "Skills" },
   { to: "/experience", label: "Experience" },
   { to: "/education", label: "Education" },
-  { to: "/testimonials", label: "Testimonials" },
+  { to: "/testimonials", label: "Client Feedback" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

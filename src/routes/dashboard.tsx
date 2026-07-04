@@ -5,6 +5,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAllReviews, useContactMessages, useEngineeringProjects, useGraphicProjects, type EngineeringProject, type GraphicProject } from "@/lib/data";
 import { uploadProjectFile, deleteProjectFileByUrl } from "@/lib/storage";
+import {
+  ENGINEERING_CATEGORIES,
+  ENGINEERING_SOFTWARE,
+  GRAPHIC_CATEGORIES,
+  GRAPHIC_SOFTWARE,
+} from "@/lib/site-config";
 import { Check, LogOut, Mail, Plus, Star, Trash2, Upload, X } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });

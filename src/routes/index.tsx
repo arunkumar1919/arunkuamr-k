@@ -96,7 +96,7 @@ function Home() {
             </dl>
           </div>
 
-          <div className="relative scroll-reveal">
+          <div className="relative scroll-reveal flex flex-col items-center">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-md float-slow">
               <div className="absolute inset-8 -z-10 rounded-full bg-gradient-brand opacity-40 blur-3xl pulse-glow" />
               <div className="absolute inset-16 -z-10 rounded-full bg-[oklch(var(--brand-2))] opacity-30 blur-3xl" />
@@ -105,13 +105,16 @@ function Home() {
                 alt="Arunkumar K"
                 className="relative h-full w-full object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)] transition-transform duration-[1200ms] hover:scale-[1.03]"
               />
-              <span className="glass absolute -left-2 top-8 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
-                Civil · Architectural
-              </span>
-              <span className="glass absolute -right-2 bottom-16 hidden rounded-2xl px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:inline-flex">
-                Graphic · Video
-              </span>
             </div>
+            <p
+              className="mt-6 max-w-md text-center font-display text-base sm:text-lg tracking-[0.05em] text-foreground/90 animate-fade-in"
+              style={{
+                textShadow:
+                  "0 0 24px color-mix(in oklab, var(--brand) 55%, transparent), 0 0 60px color-mix(in oklab, var(--brand-2) 30%, transparent)",
+              }}
+            >
+              {SITE.title}
+            </p>
           </div>
         </div>
       </section>

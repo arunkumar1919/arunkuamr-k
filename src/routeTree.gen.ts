@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as EducationRouteImport } from './routes/education'
@@ -31,6 +32,11 @@ const TestimonialsRoute = TestimonialsRouteImport.update({
 const SkillsRoute = SkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OwnerRoute = OwnerRouteImport.update({
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
+  '/profile': typeof ProfileRoute
   '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
+  '/profile': typeof ProfileRoute
   '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
+  '/profile': typeof ProfileRoute
   '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/education'
     | '/experience'
     | '/owner'
+    | '/profile'
     | '/skills'
     | '/testimonials'
     | '/engineering/$id'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/education'
     | '/experience'
     | '/owner'
+    | '/profile'
     | '/skills'
     | '/testimonials'
     | '/engineering/$id'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/education'
     | '/experience'
     | '/owner'
+    | '/profile'
     | '/skills'
     | '/testimonials'
     | '/engineering/$id'
@@ -191,6 +203,7 @@ export interface RootRouteChildren {
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
   OwnerRoute: typeof OwnerRoute
+  ProfileRoute: typeof ProfileRoute
   SkillsRoute: typeof SkillsRoute
   TestimonialsRoute: typeof TestimonialsRoute
   EngineeringIdRoute: typeof EngineeringIdRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/skills'
       fullPath: '/skills'
       preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/owner': {
@@ -303,6 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
   OwnerRoute: OwnerRoute,
+  ProfileRoute: ProfileRoute,
   SkillsRoute: SkillsRoute,
   TestimonialsRoute: TestimonialsRoute,
   EngineeringIdRoute: EngineeringIdRoute,
@@ -313,13 +334,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

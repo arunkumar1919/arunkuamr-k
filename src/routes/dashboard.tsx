@@ -236,14 +236,19 @@ function ProjectsPanel({ kind }: { kind: "engineering" | "graphic" }) {
 function ProjectEditor({ kind, project, onClose }: { kind: "engineering" | "graphic"; project: EngineeringProject | GraphicProject | null; onClose: () => void }) {
   const table = kind === "engineering" ? "engineering_projects" : "graphic_projects";
   const folder = kind;
+  const categories = kind === "engineering" ? ENGINEERING_CATEGORIES : GRAPHIC_CATEGORIES;
+  const softwareOptions = kind === "engineering" ? ENGINEERING_SOFTWARE : GRAPHIC_SOFTWARE;
+  const GALLERY_MAX = 10;
+
   const [f, setF] = useState({
     title: project?.title ?? "",
-    category: project?.category ?? "",
+    category: project?.category ?? categories[0],
     description: project?.description ?? "",
     client: project?.client ?? "",
     duration: project?.duration ?? "",
-    software_used: (project?.software_used ?? []).join(", "),
+    software_used: (project?.software_used ?? []) as string[],
     cover_url: project?.cover_url ?? "",
+    thumbnail_url: project?.thumbnail_url ?? "",
     before_url: project?.before_url ?? "",
     after_url: project?.after_url ?? "",
     gallery_urls: project?.gallery_urls ?? [],
@@ -252,35 +257,50 @@ function ProjectEditor({ kind, project, onClose }: { kind: "engineering" | "grap
   });
   const [busy, setBusy] = useState(false);
 
-  async function upload(field: "cover_url" | "before_url" | "after_url", file: File) {
+  async function upload(field: "cover_url" | "thumbnail_url" | "before_url" | "after_url", file: File) {
     const { signedUrl } = await uploadProjectFile(file, folder);
     setF((prev) => ({ ...prev, [field]: signedUrl }));
   }
   async function uploadGallery(files: FileList) {
+    const remaining = GALLERY_MAX - f.gallery_urls.length;
+    if (remaining <= 0) return toast.error(`Gallery limit reached (${GALLERY_MAX}).`);
+    const arr = Array.from(files).slice(0, remaining);
     const uploaded: string[] = [];
-    for (const file of Array.from(files)) {
+    for (const file of arr) {
       const { signedUrl } = await uploadProjectFile(file, folder);
       uploaded.push(signedUrl);
     }
     setF((prev) => ({ ...prev, gallery_urls: [...prev.gallery_urls, ...uploaded] }));
+    if (files.length > remaining) toast.message(`Only ${remaining} added — gallery capped at ${GALLERY_MAX}.`);
   }
 
-  async function save() {
+  function toggleSoftware(name: string) {
+    setF((prev) => ({
+      ...prev,
+      software_used: prev.software_used.includes(name)
+        ? prev.software_used.filter((s) => s !== name)
+        : [...prev.software_used, name],
+    }));
+  }
+
+  async function save(publish?: boolean) {
     setBusy(true);
     const payload = {
       title: f.title, category: f.category, description: f.description || null,
       client: f.client || null, duration: f.duration || null,
-      software_used: f.software_used.split(",").map((s) => s.trim()).filter(Boolean),
-      cover_url: f.cover_url || null, thumbnail_url: f.cover_url || null,
+      software_used: f.software_used,
+      cover_url: f.cover_url || null, thumbnail_url: f.thumbnail_url || f.cover_url || null,
       before_url: f.before_url || null, after_url: f.after_url || null,
-      gallery_urls: f.gallery_urls, is_published: f.is_published, sort_order: f.sort_order,
+      gallery_urls: f.gallery_urls,
+      is_published: publish ?? f.is_published,
+      sort_order: f.sort_order,
     };
     const res = project
       ? await supabase.from(table).update(payload).eq("id", project.id)
       : await supabase.from(table).insert(payload);
     setBusy(false);
     if (res.error) return toast.error(res.error.message);
-    toast.success("Saved");
+    toast.success(publish === false ? "Draft saved" : publish === true ? "Published" : "Saved");
     onClose();
   }
 
@@ -288,31 +308,67 @@ function ProjectEditor({ kind, project, onClose }: { kind: "engineering" | "grap
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur">
       <div className="glass-strong max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-display text-xl">{project ? "Edit" : "New"} project</h3>
+          <div>
+            <h3 className="font-display text-xl">{project ? "Edit" : "New"} project</h3>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              {kind === "engineering" ? "Engineering" : "Graphic Design"}
+            </p>
+          </div>
           <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10"><X size={14} /></button>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Title" value={f.title} onChange={(v) => setF({ ...f, title: v })} />
-          <Input label="Category" value={f.category} onChange={(v) => setF({ ...f, category: v })} />
-          <Input label="Client" value={f.client} onChange={(v) => setF({ ...f, client: v })} />
+          <Input label="Project title" value={f.title} onChange={(v) => setF({ ...f, title: v })} />
+          <div>
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Category</label>
+            <select
+              value={f.category}
+              onChange={(e) => setF({ ...f, category: e.target.value })}
+              className="w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm outline-none focus:border-white/25"
+            >
+              {categories.map((c) => (
+                <option key={c} value={c} className="bg-black">{c}</option>
+              ))}
+            </select>
+          </div>
+          <Input label="Client (optional)" value={f.client} onChange={(v) => setF({ ...f, client: v })} />
           <Input label="Duration" value={f.duration} onChange={(v) => setF({ ...f, duration: v })} />
           <div className="sm:col-span-2">
-            <Input label="Software used (comma-separated)" value={f.software_used} onChange={(v) => setF({ ...f, software_used: v })} />
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Software used</label>
+            <div className="flex flex-wrap gap-2">
+              {softwareOptions.map((s) => {
+                const active = f.software_used.includes(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => toggleSoftware(s)}
+                    className={`rounded-full border px-3 py-1.5 text-xs transition-all ${active ? "border-transparent bg-gradient-brand text-brand-foreground shadow" : "border-white/10 text-muted-foreground hover:bg-white/5"}`}
+                  >
+                    {active && <Check size={11} className="mr-1 inline" />}
+                    {s}
+                  </button>
+                );
+              })}
+            </div>
           </div>
           <div className="sm:col-span-2">
             <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Description</label>
             <textarea rows={3} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none focus:border-white/25" />
           </div>
+          <FileUpload label="Thumbnail (grid preview)" url={f.thumbnail_url} onFile={(file) => upload("thumbnail_url", file)} onClear={() => setF({ ...f, thumbnail_url: "" })} />
           <FileUpload label="Cover image" url={f.cover_url} onFile={(file) => upload("cover_url", file)} onClear={() => setF({ ...f, cover_url: "" })} />
           <div className="sm:col-span-2 grid gap-4 sm:grid-cols-2">
             <FileUpload label="Before image (optional)" url={f.before_url} onFile={(file) => upload("before_url", file)} onClear={() => setF({ ...f, before_url: "" })} />
             <FileUpload label="After image (optional)" url={f.after_url} onFile={(file) => upload("after_url", file)} onClear={() => setF({ ...f, after_url: "" })} />
           </div>
           <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Gallery images</label>
-            <label className="glass flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 py-6 text-xs text-muted-foreground hover:text-foreground">
-              <Upload size={14} /> Add gallery images
-              <input type="file" accept="image/*" multiple hidden onChange={(e) => e.target.files && uploadGallery(e.target.files)} />
+            <label className="mb-1.5 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span>Gallery images</span>
+              <span className="normal-case tracking-normal">{f.gallery_urls.length}/{GALLERY_MAX}</span>
+            </label>
+            <label className={`glass flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 py-6 text-xs text-muted-foreground ${f.gallery_urls.length >= GALLERY_MAX ? "opacity-50" : "cursor-pointer hover:text-foreground"}`}>
+              <Upload size={14} /> Add gallery images (max {GALLERY_MAX})
+              <input type="file" accept="image/*" multiple hidden disabled={f.gallery_urls.length >= GALLERY_MAX} onChange={(e) => e.target.files && uploadGallery(e.target.files)} />
             </label>
             {f.gallery_urls.length > 0 && (
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -335,16 +391,19 @@ function ProjectEditor({ kind, project, onClose }: { kind: "engineering" | "grap
             </label>
           </div>
         </div>
-        <div className="mt-6 flex justify-end gap-2">
+        <div className="mt-6 flex flex-wrap justify-end gap-2">
           <button onClick={onClose} className="rounded-full border border-white/10 px-4 py-2 text-xs">Cancel</button>
-          <button onClick={save} disabled={busy} className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-brand-foreground disabled:opacity-60">
-            {busy ? "Saving…" : "Save"}
+          <button onClick={() => save(false)} disabled={busy} className="rounded-full border border-white/10 px-5 py-2 text-xs disabled:opacity-60">Save draft</button>
+          <button onClick={() => save()} disabled={busy} className="rounded-full border border-white/10 px-5 py-2 text-xs disabled:opacity-60">Save</button>
+          <button onClick={() => save(true)} disabled={busy} className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-brand-foreground disabled:opacity-60">
+            {busy ? "Saving…" : "Publish"}
           </button>
         </div>
       </div>
     </div>
   );
 }
+
 
 function Input({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (

@@ -20,12 +20,21 @@ function About() {
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pb-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div className="scroll-reveal">
+          <div className="scroll-reveal flex flex-col items-center">
             <div className="relative aspect-[4/5] w-full float-slow">
               <div className="absolute inset-8 -z-10 rounded-full bg-gradient-brand opacity-40 blur-3xl pulse-glow" />
               <img src={profileImg} alt="Arunkumar K" className="relative h-full w-full object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]" />
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <p
+              className="mt-6 text-center font-display text-sm sm:text-base tracking-[0.05em] text-foreground/90 animate-fade-in"
+              style={{
+                textShadow:
+                  "0 0 20px color-mix(in oklab, var(--brand) 55%, transparent), 0 0 50px color-mix(in oklab, var(--brand-2) 30%, transparent)",
+              }}
+            >
+              {SITE.title}
+            </p>
+            <div className="mt-6 grid w-full grid-cols-2 gap-3">
               <InfoTile icon={<MapPin size={14} />} label="Based in" value={SITE.locationShort} />
               <InfoTile icon={<GraduationCap size={14} />} label="Studying" value={`${EDUCATION.degree} · ${EDUCATION.expected}`} />
             </div>

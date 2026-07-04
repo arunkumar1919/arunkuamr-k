@@ -10,7 +10,7 @@ export const SITE = {
   instagramUrl: "https://instagram.com/arun_kumar_57_",
   location: "Chennai, Tamil Nadu, India",
   locationShort: "Chennai, Tamil Nadu",
-  availability: "Based in Chennai, Tamil Nadu, India",
+  availability: "Chennai, Tamil Nadu, India",
   mapsQuery: "Chennai, Tamil Nadu, India",
 } as const;
 
@@ -19,9 +19,7 @@ export const NAV = [
   { to: "/about", label: "About" },
   { to: "/engineering", label: "Engineering" },
   { to: "/graphic-design", label: "Graphic Design" },
-  { to: "/skills", label: "Skills" },
-  { to: "/experience", label: "Experience" },
-  { to: "/education", label: "Education" },
+  { to: "/profile", label: "Professional Profile" },
   { to: "/testimonials", label: "Client Feedback" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -44,6 +42,9 @@ export const ENGINEERING_SUBSKILLS = {
     "Interior Design",
     "Architectural Rendering",
     "Revit Models",
+    "SketchUp Models",
+    "Enscape Visualization",
+    "D5 Render Visualization",
     "Walkthrough Animation",
   ],
 } as const;
@@ -51,10 +52,28 @@ export const ENGINEERING_SUBSKILLS = {
 export const GRAPHIC_CATEGORIES = [
   "Brand Identity",
   "Packaging Design",
-  "Social Media",
-  "Business Cards",
-  "Catalogues",
-  "Poster Design",
+  "Digital Design",
+  "Video Editing",
+] as const;
+
+export const GRAPHIC_SUBSKILLS = {
+  "Brand Identity": ["Logo Design", "Brand Identity"],
+  "Packaging Design": ["Product Packaging", "Label Design", "Catalogue Design"],
+  "Digital Design": ["Social Media Posts", "Posters", "Flyers", "Business Cards", "Banners"],
+  "Video Editing": ["Reels", "Promotional Videos", "Motion Videos"],
+} as const;
+
+export const ENGINEERING_SOFTWARE = [
+  "AutoCAD",
+  "Revit Architecture",
+  "SketchUp",
+  "Enscape",
+  "D5 Render",
+] as const;
+
+export const GRAPHIC_SOFTWARE = [
+  "Adobe Photoshop",
+  "Canva",
   "Video Editing",
 ] as const;
 

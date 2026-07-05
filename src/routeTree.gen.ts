@@ -10,11 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
-import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as OwnerRouteImport } from './routes/owner'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as EducationRouteImport } from './routes/education'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
@@ -29,11 +26,6 @@ const TestimonialsRoute = TestimonialsRouteImport.update({
   path: '/testimonials',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SkillsRoute = SkillsRouteImport.update({
-  id: '/skills',
-  path: '/skills',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -42,16 +34,6 @@ const ProfileRoute = ProfileRouteImport.update({
 const OwnerRoute = OwnerRouteImport.update({
   id: '/owner',
   path: '/owner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EducationRoute = EducationRouteImport.update({
-  id: '/education',
-  path: '/education',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -100,11 +82,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
   '/profile': typeof ProfileRoute
-  '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/graphic-design/$id': typeof GraphicDesignIdRoute
@@ -116,11 +95,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
   '/profile': typeof ProfileRoute
-  '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/graphic-design/$id': typeof GraphicDesignIdRoute
@@ -133,11 +109,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
   '/owner': typeof OwnerRoute
   '/profile': typeof ProfileRoute
-  '/skills': typeof SkillsRoute
   '/testimonials': typeof TestimonialsRoute
   '/engineering/$id': typeof EngineeringIdRoute
   '/graphic-design/$id': typeof GraphicDesignIdRoute
@@ -151,11 +124,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/dashboard'
-    | '/education'
-    | '/experience'
     | '/owner'
     | '/profile'
-    | '/skills'
     | '/testimonials'
     | '/engineering/$id'
     | '/graphic-design/$id'
@@ -167,11 +137,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/dashboard'
-    | '/education'
-    | '/experience'
     | '/owner'
     | '/profile'
-    | '/skills'
     | '/testimonials'
     | '/engineering/$id'
     | '/graphic-design/$id'
@@ -183,11 +150,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/dashboard'
-    | '/education'
-    | '/experience'
     | '/owner'
     | '/profile'
-    | '/skills'
     | '/testimonials'
     | '/engineering/$id'
     | '/graphic-design/$id'
@@ -200,11 +164,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
-  EducationRoute: typeof EducationRoute
-  ExperienceRoute: typeof ExperienceRoute
   OwnerRoute: typeof OwnerRoute
   ProfileRoute: typeof ProfileRoute
-  SkillsRoute: typeof SkillsRoute
   TestimonialsRoute: typeof TestimonialsRoute
   EngineeringIdRoute: typeof EngineeringIdRoute
   GraphicDesignIdRoute: typeof GraphicDesignIdRoute
@@ -221,13 +182,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/skills': {
-      id: '/skills'
-      path: '/skills'
-      fullPath: '/skills'
-      preLoaderRoute: typeof SkillsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -240,20 +194,6 @@ declare module '@tanstack/react-router' {
       path: '/owner'
       fullPath: '/owner'
       preLoaderRoute: typeof OwnerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/education': {
-      id: '/education'
-      path: '/education'
-      fullPath: '/education'
-      preLoaderRoute: typeof EducationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -320,11 +260,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
-  EducationRoute: EducationRoute,
-  ExperienceRoute: ExperienceRoute,
   OwnerRoute: OwnerRoute,
   ProfileRoute: ProfileRoute,
-  SkillsRoute: SkillsRoute,
   TestimonialsRoute: TestimonialsRoute,
   EngineeringIdRoute: EngineeringIdRoute,
   GraphicDesignIdRoute: GraphicDesignIdRoute,

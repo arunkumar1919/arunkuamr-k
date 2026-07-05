@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { useAllReviews, useContactMessages, useEngineeringProjects, useGraphicProjects, type EngineeringProject, type GraphicProject } from "@/lib/data";
+import { useAchievements, useAllReviews, useContactMessages, useEducationItems, useEngineeringProjects, useGraphicProjects, type Achievement, type EducationItem, type EngineeringProject, type GraphicProject } from "@/lib/data";
 import { uploadProjectFile, deleteProjectFileByUrl } from "@/lib/storage";
 import {
   ENGINEERING_CATEGORIES,
@@ -15,7 +15,7 @@ import { Check, LogOut, Mail, Plus, Star, Trash2, Upload, X } from "lucide-react
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 
-type Tab = "engineering" | "graphic" | "reviews" | "messages";
+type Tab = "engineering" | "graphic" | "education" | "achievements" | "reviews" | "messages";
 
 function Dashboard() {
   const nav = useNavigate();
@@ -60,7 +60,7 @@ function Dashboard() {
         <DashboardOverview onTab={setTab} />
 
         <div className="mt-10 mb-6 flex flex-wrap gap-2">
-          {(["engineering","graphic","reviews","messages"] as Tab[]).map((t) => (
+          {(["engineering","graphic","education","achievements","reviews","messages"] as Tab[]).map((t) => (
             <button key={t} onClick={() => setTab(t)}
               className={`rounded-full border px-4 py-1.5 text-xs capitalize transition-all ${tab === t ? "border-transparent bg-gradient-brand text-brand-foreground shadow-lg" : "border-white/10 text-muted-foreground hover:bg-white/5"}`}>
               {t}
@@ -70,6 +70,8 @@ function Dashboard() {
 
         {tab === "engineering" && <ProjectsPanel kind="engineering" />}
         {tab === "graphic" && <ProjectsPanel kind="graphic" />}
+        {tab === "education" && <EducationPanel />}
+        {tab === "achievements" && <AchievementsPanel />}
         {tab === "reviews" && <ReviewsPanel />}
         {tab === "messages" && <MessagesPanel />}
       </div>

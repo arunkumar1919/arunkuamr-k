@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { useAllReviews, useContactMessages, useEngineeringProjects, useGraphicProjects, type EngineeringProject, type GraphicProject } from "@/lib/data";
+import { useAchievements, useAllReviews, useContactMessages, useEducationItems, useEngineeringProjects, useGraphicProjects, type Achievement, type EducationItem, type EngineeringProject, type GraphicProject } from "@/lib/data";
 import { uploadProjectFile, deleteProjectFileByUrl } from "@/lib/storage";
 import {
   ENGINEERING_CATEGORIES,
@@ -15,7 +15,7 @@ import { Check, LogOut, Mail, Plus, Star, Trash2, Upload, X } from "lucide-react
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 
-type Tab = "engineering" | "graphic" | "reviews" | "messages";
+type Tab = "engineering" | "graphic" | "education" | "achievements" | "reviews" | "messages";
 
 function Dashboard() {
   const nav = useNavigate();
@@ -60,7 +60,7 @@ function Dashboard() {
         <DashboardOverview onTab={setTab} />
 
         <div className="mt-10 mb-6 flex flex-wrap gap-2">
-          {(["engineering","graphic","reviews","messages"] as Tab[]).map((t) => (
+          {(["engineering","graphic","education","achievements","reviews","messages"] as Tab[]).map((t) => (
             <button key={t} onClick={() => setTab(t)}
               className={`rounded-full border px-4 py-1.5 text-xs capitalize transition-all ${tab === t ? "border-transparent bg-gradient-brand text-brand-foreground shadow-lg" : "border-white/10 text-muted-foreground hover:bg-white/5"}`}>
               {t}
@@ -70,6 +70,8 @@ function Dashboard() {
 
         {tab === "engineering" && <ProjectsPanel kind="engineering" />}
         {tab === "graphic" && <ProjectsPanel kind="graphic" />}
+        {tab === "education" && <EducationPanel />}
+        {tab === "achievements" && <AchievementsPanel />}
         {tab === "reviews" && <ReviewsPanel />}
         {tab === "messages" && <MessagesPanel />}
       </div>
@@ -507,6 +509,332 @@ function MessagesPanel() {
         </div>
       ))}
       {(q.data ?? []).length === 0 && <p className="text-sm text-muted-foreground">No messages yet.</p>}
+    </div>
+  );
+}
+
+// ============================================================
+// EDUCATION MANAGEMENT
+// ============================================================
+function EducationPanel() {
+  const q = useEducationItems(false);
+  const qc = useQueryClient();
+  const [editing, setEditing] = useState<EducationItem | null>(null);
+  const [creating, setCreating] = useState(false);
+
+  async function remove(e: EducationItem) {
+    if (!confirm(`Delete "${e.degree}"?`)) return;
+    await deleteProjectFileByUrl(e.certificate_url);
+    const { error } = await supabase.from("education_items").delete().eq("id", e.id);
+    if (error) toast.error(error.message); else toast.success("Deleted");
+    qc.invalidateQueries({ queryKey: ["education_items"] });
+  }
+
+  return (
+    <div>
+      <div className="mb-4 flex justify-end">
+        <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-4 py-2 text-xs font-semibold text-brand-foreground">
+          <Plus size={12} /> Add education
+        </button>
+      </div>
+      {q.isLoading ? <p className="text-sm text-muted-foreground">Loading…</p> : (
+        <div className="grid gap-3">
+          {(q.data ?? []).map((e) => (
+            <div key={e.id} className="glass flex flex-wrap items-center gap-4 rounded-2xl p-3">
+              <div className="h-14 w-20 overflow-hidden rounded-xl bg-white/5">
+                {e.certificate_url && <img src={e.certificate_url} alt="" className="h-full w-full object-cover" />}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{e.degree}</p>
+                <p className="text-xs text-muted-foreground">{e.college} · {e.duration || "—"}</p>
+              </div>
+              <div className="flex gap-2">
+                <button onClick={() => setEditing(e)} className="rounded-full border border-white/10 px-3 py-1.5 text-xs">Edit</button>
+                <button onClick={() => remove(e)} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-red-300"><Trash2 size={12} /></button>
+              </div>
+            </div>
+          ))}
+          {(q.data ?? []).length === 0 && <p className="text-sm text-muted-foreground">No education entries yet.</p>}
+        </div>
+      )}
+      {(editing || creating) && (
+        <EducationEditor item={editing} onClose={() => { setEditing(null); setCreating(false); qc.invalidateQueries({ queryKey: ["education_items"] }); }} />
+      )}
+    </div>
+  );
+}
+
+function EducationEditor({ item, onClose }: { item: EducationItem | null; onClose: () => void }) {
+  const [f, setF] = useState({
+    college: item?.college ?? "",
+    degree: item?.degree ?? "",
+    duration: item?.duration ?? "",
+    description: item?.description ?? "",
+    certificates: (item?.certificates ?? []) as string[],
+    certificate_url: item?.certificate_url ?? "",
+    sort_order: item?.sort_order ?? 0,
+    is_published: item?.is_published ?? true,
+  });
+  const [certInput, setCertInput] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function upload(file: File) {
+    const { signedUrl } = await uploadProjectFile(file, "education");
+    setF((prev) => ({ ...prev, certificate_url: signedUrl }));
+  }
+  async function save() {
+    setBusy(true);
+    const payload = {
+      college: f.college, degree: f.degree,
+      duration: f.duration || null, description: f.description || null,
+      certificates: f.certificates, certificate_url: f.certificate_url || null,
+      sort_order: f.sort_order, is_published: f.is_published,
+    };
+    const res = item
+      ? await supabase.from("education_items").update(payload).eq("id", item.id)
+      : await supabase.from("education_items").insert(payload);
+    setBusy(false);
+    if (res.error) return toast.error(res.error.message);
+    toast.success("Saved");
+    onClose();
+  }
+  function addCert() {
+    const v = certInput.trim();
+    if (!v) return;
+    setF({ ...f, certificates: [...f.certificates, v] });
+    setCertInput("");
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur">
+      <div className="glass-strong max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6">
+        <div className="mb-5 flex items-center justify-between">
+          <h3 className="font-display text-xl">{item ? "Edit" : "Add"} education</h3>
+          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10"><X size={14} /></button>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input label="College" value={f.college} onChange={(v) => setF({ ...f, college: v })} />
+          <Input label="Degree" value={f.degree} onChange={(v) => setF({ ...f, degree: v })} />
+          <Input label="Duration" value={f.duration} onChange={(v) => setF({ ...f, duration: v })} />
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Description</label>
+            <textarea rows={3} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none focus:border-white/25" />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Certificates</label>
+            <div className="mb-2 flex flex-wrap gap-2">
+              {f.certificates.map((c, i) => (
+                <span key={i} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-xs">
+                  {c}
+                  <button type="button" onClick={() => setF({ ...f, certificates: f.certificates.filter((_, j) => j !== i) })}><X size={10} /></button>
+                </span>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <input value={certInput} onChange={(e) => setCertInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addCert())} placeholder="Add certificate name" className="flex-1 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm outline-none focus:border-white/25" />
+              <button type="button" onClick={addCert} className="rounded-full border border-white/10 px-4 py-2 text-xs">Add</button>
+            </div>
+          </div>
+          <div className="sm:col-span-2">
+            <FileUpload label="Certificate image (optional)" url={f.certificate_url} onFile={upload} onClear={() => setF({ ...f, certificate_url: "" })} />
+          </div>
+          <div className="sm:col-span-2 flex items-center gap-4">
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={f.is_published} onChange={(e) => setF({ ...f, is_published: e.target.checked })} /> Published
+            </label>
+            <label className="inline-flex items-center gap-2 text-sm">
+              Sort order
+              <input type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: Number(e.target.value) })} className="w-20 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 text-sm" />
+            </label>
+          </div>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={onClose} className="rounded-full border border-white/10 px-4 py-2 text-xs">Cancel</button>
+          <button onClick={save} disabled={busy || !f.college || !f.degree} className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-brand-foreground disabled:opacity-60">
+            {busy ? "Saving…" : "Save"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// ACHIEVEMENTS MANAGEMENT
+// ============================================================
+function AchievementsPanel() {
+  const q = useAchievements(false);
+  const qc = useQueryClient();
+  const [editing, setEditing] = useState<Achievement | null>(null);
+  const [creating, setCreating] = useState(false);
+
+  async function remove(a: Achievement) {
+    if (!confirm(`Delete "${a.title}"?`)) return;
+    await deleteProjectFileByUrl(a.thumbnail_url);
+    await deleteProjectFileByUrl(a.certificate_url);
+    for (const u of a.gallery_urls ?? []) await deleteProjectFileByUrl(u);
+    for (const u of a.document_urls ?? []) await deleteProjectFileByUrl(u);
+    const { error } = await supabase.from("achievements").delete().eq("id", a.id);
+    if (error) toast.error(error.message); else toast.success("Deleted");
+    qc.invalidateQueries({ queryKey: ["achievements"] });
+  }
+
+  return (
+    <div>
+      <div className="mb-4 flex justify-end">
+        <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-4 py-2 text-xs font-semibold text-brand-foreground">
+          <Plus size={12} /> Add achievement
+        </button>
+      </div>
+      {q.isLoading ? <p className="text-sm text-muted-foreground">Loading…</p> : (
+        <div className="grid gap-3">
+          {(q.data ?? []).map((a) => (
+            <div key={a.id} className="glass flex flex-wrap items-center gap-4 rounded-2xl p-3">
+              <div className="h-14 w-20 overflow-hidden rounded-xl bg-white/5">
+                {a.thumbnail_url && <img src={a.thumbnail_url} alt="" className="h-full w-full object-cover" />}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{a.title}</p>
+                <p className="text-xs text-muted-foreground">{a.event || "—"} · {a.position || "—"}</p>
+              </div>
+              <div className="flex gap-2">
+                <button onClick={() => setEditing(a)} className="rounded-full border border-white/10 px-3 py-1.5 text-xs">Edit</button>
+                <button onClick={() => remove(a)} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-red-300"><Trash2 size={12} /></button>
+              </div>
+            </div>
+          ))}
+          {(q.data ?? []).length === 0 && <p className="text-sm text-muted-foreground">No achievements yet.</p>}
+        </div>
+      )}
+      {(editing || creating) && (
+        <AchievementEditor item={editing} onClose={() => { setEditing(null); setCreating(false); qc.invalidateQueries({ queryKey: ["achievements"] }); }} />
+      )}
+    </div>
+  );
+}
+
+function AchievementEditor({ item, onClose }: { item: Achievement | null; onClose: () => void }) {
+  const [f, setF] = useState({
+    title: item?.title ?? "",
+    event: item?.event ?? "",
+    position: item?.position ?? "",
+    description: item?.description ?? "",
+    achieved_on: item?.achieved_on ?? "",
+    thumbnail_url: item?.thumbnail_url ?? "",
+    certificate_url: item?.certificate_url ?? "",
+    gallery_urls: (item?.gallery_urls ?? []) as string[],
+    document_urls: (item?.document_urls ?? []) as string[],
+    sort_order: item?.sort_order ?? 0,
+    is_published: item?.is_published ?? true,
+  });
+  const [busy, setBusy] = useState(false);
+
+  async function upload(field: "thumbnail_url" | "certificate_url", file: File) {
+    const { signedUrl } = await uploadProjectFile(file, "achievements");
+    setF((prev) => ({ ...prev, [field]: signedUrl }));
+  }
+  async function uploadList(field: "gallery_urls" | "document_urls", files: FileList) {
+    const arr = Array.from(files);
+    const uploaded: string[] = [];
+    for (const file of arr) {
+      const { signedUrl } = await uploadProjectFile(file, "achievements");
+      uploaded.push(signedUrl);
+    }
+    setF((prev) => ({ ...prev, [field]: [...prev[field], ...uploaded] }));
+  }
+  async function save() {
+    setBusy(true);
+    const payload = {
+      title: f.title, event: f.event || null, position: f.position || null,
+      description: f.description || null, achieved_on: f.achieved_on || null,
+      thumbnail_url: f.thumbnail_url || null, certificate_url: f.certificate_url || null,
+      gallery_urls: f.gallery_urls, document_urls: f.document_urls,
+      sort_order: f.sort_order, is_published: f.is_published,
+    };
+    const res = item
+      ? await supabase.from("achievements").update(payload).eq("id", item.id)
+      : await supabase.from("achievements").insert(payload);
+    setBusy(false);
+    if (res.error) return toast.error(res.error.message);
+    toast.success("Saved");
+    onClose();
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur">
+      <div className="glass-strong max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6">
+        <div className="mb-5 flex items-center justify-between">
+          <h3 className="font-display text-xl">{item ? "Edit" : "Add"} achievement</h3>
+          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10"><X size={14} /></button>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input label="Achievement title" value={f.title} onChange={(v) => setF({ ...f, title: v })} />
+          <Input label="Competition / Event" value={f.event} onChange={(v) => setF({ ...f, event: v })} />
+          <Input label="Position" value={f.position} onChange={(v) => setF({ ...f, position: v })} />
+          <div>
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Date</label>
+            <input type="date" value={f.achieved_on} onChange={(e) => setF({ ...f, achieved_on: e.target.value })} className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm outline-none focus:border-white/25" />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Description</label>
+            <textarea rows={3} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none focus:border-white/25" />
+          </div>
+          <FileUpload label="Thumbnail" url={f.thumbnail_url} onFile={(file) => upload("thumbnail_url", file)} onClear={() => setF({ ...f, thumbnail_url: "" })} />
+          <FileUpload label="Certificate" url={f.certificate_url} onFile={(file) => upload("certificate_url", file)} onClear={() => setF({ ...f, certificate_url: "" })} />
+
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Gallery images ({f.gallery_urls.length})</label>
+            <label className="glass flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 py-6 text-xs text-muted-foreground hover:text-foreground">
+              <Upload size={14} /> Add gallery images
+              <input type="file" accept="image/*" multiple hidden onChange={(e) => e.target.files && uploadList("gallery_urls", e.target.files)} />
+            </label>
+            {f.gallery_urls.length > 0 && (
+              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {f.gallery_urls.map((u, i) => (
+                  <div key={u + i} className="relative aspect-square overflow-hidden rounded-xl">
+                    <img src={u} alt="" className="h-full w-full object-cover" />
+                    <button type="button" onClick={() => setF({ ...f, gallery_urls: f.gallery_urls.filter((_, j) => j !== i) })} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white"><X size={10} /></button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-xs uppercase tracking-[0.2em] text-muted-foreground">Supporting documents ({f.document_urls.length})</label>
+            <label className="glass flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 py-6 text-xs text-muted-foreground hover:text-foreground">
+              <Upload size={14} /> Add documents (PDF, images)
+              <input type="file" multiple hidden onChange={(e) => e.target.files && uploadList("document_urls", e.target.files)} />
+            </label>
+            {f.document_urls.length > 0 && (
+              <ul className="mt-3 space-y-1.5">
+                {f.document_urls.map((u, i) => (
+                  <li key={u + i} className="flex items-center justify-between gap-2 rounded-xl border border-white/10 px-3 py-2 text-xs">
+                    <a href={u} target="_blank" rel="noreferrer" className="truncate hover:underline">Document {i + 1}</a>
+                    <button type="button" onClick={() => setF({ ...f, document_urls: f.document_urls.filter((_, j) => j !== i) })}><X size={12} /></button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="sm:col-span-2 flex items-center gap-4">
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={f.is_published} onChange={(e) => setF({ ...f, is_published: e.target.checked })} /> Published
+            </label>
+            <label className="inline-flex items-center gap-2 text-sm">
+              Sort order
+              <input type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: Number(e.target.value) })} className="w-20 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 text-sm" />
+            </label>
+          </div>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <button onClick={onClose} className="rounded-full border border-white/10 px-4 py-2 text-xs">Cancel</button>
+          <button onClick={save} disabled={busy || !f.title} className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-brand-foreground disabled:opacity-60">
+            {busy ? "Saving…" : "Save"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

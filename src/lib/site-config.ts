@@ -91,26 +91,20 @@ export const DESIGN_SKILLS = [
   { name: "Video Editing", level: 80 },
 ] as const;
 
-export const EDUCATION = {
-  college: "Saveetha Engineering College",
-  degree: "B.E Civil Engineering",
-  expected: "2027",
-  certificates: ["AutoCAD", "Revit"],
-} as const;
-
 export const EXPERIENCE = [
   {
-    role: "Civil Engineering Intern (Design)",
+    role: "Civil Engineering Intern",
     org: "Atom Civil Engineers",
     kind: "Internship",
     description:
-      "Worked on residential and commercial building projects, assisting with space planning, CAD drafting, working drawings, construction documentation, Revit modeling, and 3D architectural visualization. Supported design coordination and project documentation while developing BIM and 3D visualization workflows.",
+      "Worked on residential and commercial building projects, including planning, drafting, construction documentation, Revit modeling, SketchUp modeling, Enscape visualization, D5 Render visualization, and design coordination.",
   },
   {
     role: "Freelance Graphic Designer",
-    org: "Bodilicious",
+    org: "Independent",
     kind: "Freelance",
+    clients: ["Bodilicious", "Atom Civil Engineers"],
     description:
-      "Brand Catalogue Design, Packaging Design, and Brand Identity for a fitness lifestyle label.",
+      "Delivered brand identity, packaging, catalogue, and social media design for multiple clients across fitness and engineering industries.",
   },
 ] as const;

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import profileAsset from "@/assets/profile-photo.png.asset.json";
 const profileImg = profileAsset.url;
 import { PageHeader } from "@/components/section";
-import { SITE, EDUCATION, EXPERIENCE } from "@/lib/site-config";
+import { SITE, EXPERIENCE } from "@/lib/site-config";
 import { GraduationCap, MapPin, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -36,7 +36,7 @@ function About() {
             </p>
             <div className="mt-6 grid w-full grid-cols-2 gap-3">
               <InfoTile icon={<MapPin size={14} />} label="Based in" value={SITE.locationShort} />
-              <InfoTile icon={<GraduationCap size={14} />} label="Studying" value={`${EDUCATION.degree} · ${EDUCATION.expected}`} />
+              <InfoTile icon={<GraduationCap size={14} />} label="Studying" value="B.E Civil Engineering · 2027" />
             </div>
           </div>
 

@@ -5,11 +5,49 @@ import { ProjectCard } from "@/components/project-card";
 import { useGraphicProjects } from "@/lib/data";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { GRAPHIC_CATEGORIES } from "@/lib/site-config";
+import { seoMeta, breadcrumbLd, BASE_URL } from "@/lib/seo";
+
+const GFX_TITLE = "Graphic Design Portfolio | ARUNKUMAR K";
+const GFX_DESC =
+  "Freelance graphic design portfolio of Arunkumar K — brand identity, packaging, catalogues, social media campaigns and motion content. Selected client and personal projects.";
 
 export const Route = createFileRoute("/graphic-design/")({
   component: GraphicList,
-  head: () => ({ meta: [{ title: "Graphic Design — Arunkumar K" }] }),
+  head: () => {
+    const seo = seoMeta({
+      path: "/graphic-design",
+      title: GFX_TITLE,
+      description: GFX_DESC,
+      keywords:
+        "graphic design portfolio, brand identity, packaging design, catalogue design, social media design, video editing, freelance graphic designer Chennai",
+    });
+    return {
+      ...seo,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: GFX_TITLE,
+            url: `${BASE_URL}/graphic-design`,
+            description: GFX_DESC,
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Graphic Design", path: "/graphic-design" },
+            ]),
+          ),
+        },
+      ],
+    };
+  },
 });
+
 
 function GraphicList() {
   const { setTheme } = useBrandTheme();

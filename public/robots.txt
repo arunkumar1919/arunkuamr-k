@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /settings
+
+Sitemap: https://arunkuamr-k.lovable.app/sitemap.xml

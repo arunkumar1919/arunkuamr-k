@@ -1,22 +1,18 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { BeforeAfter } from "@/components/before-after";
 import { useLightbox } from "@/components/lightbox";
+import { seoMeta, breadcrumbLd, BASE_URL } from "@/lib/seo";
 import type { Tables } from "@/integrations/supabase/types";
 
-export const Route = createFileRoute("/engineering/$id")({
-  component: EngineeringDetail,
-});
+type EngProject = Tables<"engineering_projects">;
 
-function EngineeringDetail() {
-  const { setTheme } = useBrandTheme();
-  useEffect(() => setTheme("engineering"), [setTheme]);
-  const { id } = useParams({ from: "/engineering/$id" });
-  const q = useQuery({
+const engProjectQO = (id: string) =>
+  queryOptions({
     queryKey: ["engineering_projects", id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -25,14 +21,84 @@ function EngineeringDetail() {
         .eq("id", id)
         .maybeSingle();
       if (error) throw error;
-      return data as Tables<"engineering_projects"> | null;
+      return data as EngProject | null;
     },
   });
+
+export const Route = createFileRoute("/engineering/$id")({
+  component: EngineeringDetail,
+  loader: async ({ params, context }) => {
+    const data = await context.queryClient.ensureQueryData(engProjectQO(params.id));
+    if (!data) throw notFound();
+    return data;
+  },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) {
+      return seoMeta({
+        path: `/engineering/${params.id}`,
+        title: "Project not found | ARUNKUMAR K",
+        description: "This engineering project could not be found.",
+        noindex: true,
+      });
+    }
+    const p = loaderData;
+    const title = `${p.title} — Engineering | ARUNKUMAR K`;
+    const desc = (p.description ?? `${p.category} project by Arunkumar K.`).slice(0, 300);
+    const image = p.cover_url ?? p.thumbnail_url ?? undefined;
+    const path = `/engineering/${p.id}`;
+    const seo = seoMeta({
+      path,
+      title,
+      description: desc,
+      keywords: [p.category, "engineering", "architectural visualization", ...(p.software_used ?? [])].join(", "),
+      image,
+      ogType: "article",
+    });
+    return {
+      ...seo,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: p.title,
+            description: desc,
+            image: image ? [image] : undefined,
+            url: `${BASE_URL}${path}`,
+            creator: { "@type": "Person", name: "Arunkumar K" },
+            about: p.category,
+            keywords: p.software_used?.join(", "),
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Engineering", path: "/engineering" },
+              { name: p.title, path },
+            ]),
+          ),
+        },
+      ],
+    };
+  },
+});
+
+function EngineeringDetail() {
+  const { setTheme } = useBrandTheme();
+  useEffect(() => setTheme("engineering"), [setTheme]);
+  const { id } = Route.useParams();
+  const { data: p } = useSuspenseQuery(engProjectQO(id));
   const lb = useLightbox();
 
-  if (q.isLoading) return <div className="pt-40 text-center text-sm text-muted-foreground">Loading…</div>;
-  const p = q.data;
-  if (!p) return <div className="pt-40 text-center">Project not found. <Link to="/engineering" className="underline">Back</Link></div>;
+  if (!p)
+    return (
+      <div className="pt-40 text-center">
+        Project not found. <Link to="/engineering" className="underline">Back</Link>
+      </div>
+    );
 
   const gallery = p.gallery_urls ?? [];
   const cover = p.cover_url || p.thumbnail_url;
@@ -66,7 +132,7 @@ function EngineeringDetail() {
 
         {cover && (
           <div className="glass mt-10 overflow-hidden rounded-3xl">
-            <img src={cover} alt={p.title} className="w-full object-cover" />
+            <img src={cover} alt={p.title} decoding="async" fetchPriority="high" className="w-full object-cover" />
           </div>
         )}
 
@@ -87,7 +153,7 @@ function EngineeringDetail() {
                   onClick={() => lb.open(gallery, i)}
                   className="glass group relative aspect-square overflow-hidden rounded-2xl"
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+                  <img src={url} alt={`${p.title} gallery ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
                 </button>
               ))}
             </div>

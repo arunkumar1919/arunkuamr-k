@@ -4,7 +4,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Lock } from "lucide-react";
 
-export const Route = createFileRoute("/owner")({ component: OwnerLogin });
+export const Route = createFileRoute("/owner")({
+  component: OwnerLogin,
+  head: () => ({
+    meta: [
+      { title: "Owner Login" },
+      { name: "robots", content: "noindex,nofollow" },
+      { name: "description", content: "Restricted owner sign-in." },
+    ],
+  }),
+});
+
 
 function OwnerLogin() {
   const nav = useNavigate();

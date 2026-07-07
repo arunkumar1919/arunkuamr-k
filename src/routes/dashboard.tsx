@@ -13,7 +13,17 @@ import {
 } from "@/lib/site-config";
 import { Check, LogOut, Mail, Plus, Star, Trash2, Upload, X } from "lucide-react";
 
-export const Route = createFileRoute("/dashboard")({ component: Dashboard });
+export const Route = createFileRoute("/dashboard")({
+  component: Dashboard,
+  head: () => ({
+    meta: [
+      { title: "Dashboard" },
+      { name: "robots", content: "noindex,nofollow" },
+      { name: "description", content: "Owner-only content management dashboard." },
+    ],
+  }),
+});
+
 
 type Tab = "engineering" | "graphic" | "education" | "achievements" | "reviews" | "messages";
 

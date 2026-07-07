@@ -5,11 +5,49 @@ import { ProjectCard } from "@/components/project-card";
 import { useEngineeringProjects } from "@/lib/data";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { ENGINEERING_CATEGORIES, ENGINEERING_SUBSKILLS } from "@/lib/site-config";
+import { seoMeta, breadcrumbLd, BASE_URL } from "@/lib/seo";
+
+const ENG_TITLE = "Engineering Portfolio | ARUNKUMAR K";
+const ENG_DESC =
+  "Architectural planning, drafting, working drawings and 3D visualization projects by Arunkumar K — AutoCAD, Revit, SketchUp, Enscape and D5 Render work for residential and commercial builds.";
 
 export const Route = createFileRoute("/engineering/")({
   component: EngineeringList,
-  head: () => ({ meta: [{ title: "Engineering — Arunkumar K" }] }),
+  head: () => {
+    const seo = seoMeta({
+      path: "/engineering",
+      title: ENG_TITLE,
+      description: ENG_DESC,
+      keywords:
+        "engineering portfolio, architectural visualization, AutoCAD, Revit, SketchUp, Enscape, D5 Render, floor planning, construction drawings, Chennai architect",
+    });
+    return {
+      ...seo,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: ENG_TITLE,
+            url: `${BASE_URL}/engineering`,
+            description: ENG_DESC,
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Engineering", path: "/engineering" },
+            ]),
+          ),
+        },
+      ],
+    };
+  },
 });
+
 
 function EngineeringList() {
   const { setTheme } = useBrandTheme();

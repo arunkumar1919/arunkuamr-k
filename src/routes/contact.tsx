@@ -5,11 +5,54 @@ import { SITE } from "@/lib/site-config";
 import { supabase } from "@/integrations/supabase/client";
 import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
+import { seoMeta, BASE_URL } from "@/lib/seo";
+
+const CONTACT_TITLE = "Contact | ARUNKUMAR K — Civil Engineer & Designer";
+const CONTACT_DESC =
+  "Hire Arunkumar K for civil engineering, architectural visualization or graphic design work. Reach out by email, WhatsApp or the contact form — reply within 24 hours.";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
-  head: () => ({ meta: [{ title: "Contact — Arunkumar K" }] }),
+  head: () => {
+    const seo = seoMeta({
+      path: "/contact",
+      title: CONTACT_TITLE,
+      description: CONTACT_DESC,
+      keywords:
+        "hire civil engineer Chennai, architectural designer contact, freelance graphic designer contact, Arunkumar K email, WhatsApp",
+    });
+    return {
+      ...seo,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            url: `${BASE_URL}/contact`,
+            name: CONTACT_TITLE,
+            mainEntity: {
+              "@type": "Person",
+              name: "Arunkumar K",
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  contactType: "customer support",
+                  email: "arunkumar968814@gmail.com",
+                  telephone: "+91-8072582553",
+                  areaServed: "IN",
+                  availableLanguage: ["en", "ta"],
+                },
+              ],
+              sameAs: ["https://instagram.com/arun_kumar_57_"],
+            },
+          }),
+        },
+      ],
+    };
+  },
 });
+
 
 function Contact() {
   const [f, setF] = useState({ name: "", email: "", phone: "", subject: "", message: "" });

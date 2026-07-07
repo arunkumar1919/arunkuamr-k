@@ -1,34 +1,104 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { BeforeAfter } from "@/components/before-after";
 import { useLightbox } from "@/components/lightbox";
+import { seoMeta, breadcrumbLd, BASE_URL } from "@/lib/seo";
 import type { Tables } from "@/integrations/supabase/types";
+
+type GfxProject = Tables<"graphic_projects">;
+
+const gfxProjectQO = (id: string) =>
+  queryOptions({
+    queryKey: ["graphic_projects", id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("graphic_projects")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw error;
+      return data as GfxProject | null;
+    },
+  });
 
 export const Route = createFileRoute("/graphic-design/$id")({
   component: GraphicDetail,
+  loader: async ({ params, context }) => {
+    const data = await context.queryClient.ensureQueryData(gfxProjectQO(params.id));
+    if (!data) throw notFound();
+    return data;
+  },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) {
+      return seoMeta({
+        path: `/graphic-design/${params.id}`,
+        title: "Project not found | ARUNKUMAR K",
+        description: "This graphic design project could not be found.",
+        noindex: true,
+      });
+    }
+    const p = loaderData;
+    const title = `${p.title} — Graphic Design | ARUNKUMAR K`;
+    const desc = (p.description ?? `${p.category} project by Arunkumar K.`).slice(0, 300);
+    const image = p.cover_url ?? p.thumbnail_url ?? undefined;
+    const path = `/graphic-design/${p.id}`;
+    const seo = seoMeta({
+      path,
+      title,
+      description: desc,
+      keywords: [p.category, "graphic design", "brand identity", ...(p.software_used ?? [])].join(", "),
+      image,
+      ogType: "article",
+    });
+    return {
+      ...seo,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: p.title,
+            description: desc,
+            image: image ? [image] : undefined,
+            url: `${BASE_URL}${path}`,
+            creator: { "@type": "Person", name: "Arunkumar K" },
+            about: p.category,
+            keywords: p.software_used?.join(", "),
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Graphic Design", path: "/graphic-design" },
+              { name: p.title, path },
+            ]),
+          ),
+        },
+      ],
+    };
+  },
 });
 
 function GraphicDetail() {
   const { setTheme } = useBrandTheme();
   useEffect(() => setTheme("graphic"), [setTheme]);
-  const { id } = useParams({ from: "/graphic-design/$id" });
-  const q = useQuery({
-    queryKey: ["graphic_projects", id],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("graphic_projects").select("*").eq("id", id).maybeSingle();
-      if (error) throw error;
-      return data as Tables<"graphic_projects"> | null;
-    },
-  });
+  const { id } = Route.useParams();
+  const { data: p } = useSuspenseQuery(gfxProjectQO(id));
   const lb = useLightbox();
 
-  if (q.isLoading) return <div className="pt-40 text-center text-sm text-muted-foreground">Loading…</div>;
-  const p = q.data;
-  if (!p) return <div className="pt-40 text-center">Not found. <Link to="/graphic-design" className="underline">Back</Link></div>;
+  if (!p)
+    return (
+      <div className="pt-40 text-center">
+        Not found. <Link to="/graphic-design" className="underline">Back</Link>
+      </div>
+    );
 
   const gallery = p.gallery_urls ?? [];
   const cover = p.cover_url || p.thumbnail_url;
@@ -57,7 +127,7 @@ function GraphicDetail() {
         </div>
         {cover && (
           <div className="glass mt-10 overflow-hidden rounded-3xl">
-            <img src={cover} alt={p.title} className="w-full object-cover" />
+            <img src={cover} alt={p.title} decoding="async" fetchPriority="high" className="w-full object-cover" />
           </div>
         )}
         {p.before_url && p.after_url && (
@@ -72,7 +142,7 @@ function GraphicDetail() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((url, i) => (
                 <button key={url + i} onClick={() => lb.open(gallery, i)} className="glass group relative aspect-square overflow-hidden rounded-2xl">
-                  <img src={url} alt="" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+                  <img src={url} alt={`${p.title} gallery ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
                 </button>
               ))}
             </div>

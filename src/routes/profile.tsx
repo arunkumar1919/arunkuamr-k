@@ -21,15 +21,22 @@ import {
   Users,
 } from "lucide-react";
 
+import { seoMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/profile")({
   component: Profile,
-  head: () => ({
-    meta: [
-      { title: "Professional Profile — Arunkumar K" },
-      { name: "description", content: "Skills, experience, education & achievements of Arunkumar K." },
-    ],
-  }),
+  head: () =>
+    seoMeta({
+      path: "/profile",
+      title: "Professional Profile | ARUNKUMAR K",
+      description:
+        "Professional profile of Arunkumar K — engineering & design skills, work experience, education (Saveetha Engineering College), and awards including Indian Design Week 1st Prize.",
+      keywords:
+        "Arunkumar K resume, civil engineer skills, architectural designer experience, graphic designer education, Saveetha Engineering College, design achievements",
+      ogType: "profile",
+    }),
 });
+
 
 function Profile() {
   const [tab, setTab] = useState("skills");

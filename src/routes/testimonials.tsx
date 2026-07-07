@@ -5,11 +5,20 @@ import { useApprovedReviews } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
 import { Star } from "lucide-react";
 import { toast } from "sonner";
+import { seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/testimonials")({
   component: Testimonials,
-  head: () => ({ meta: [{ title: "Client Feedback — Arunkumar K" }] }),
+  head: () =>
+    seoMeta({
+      path: "/testimonials",
+      title: "Client Feedback | ARUNKUMAR K",
+      description:
+        "Reviews and testimonials from clients and collaborators for Arunkumar K's engineering visualization and graphic design work. Leave your own review.",
+      keywords: "Arunkumar K reviews, client testimonials, civil engineer feedback, graphic designer reviews",
+    }),
 });
+
 
 function Testimonials() {
   const q = useApprovedReviews();

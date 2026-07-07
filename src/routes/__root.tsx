@@ -88,23 +88,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Arunkumar K — Civil Engineer · Architectural Designer · Graphic Designer" },
-      {
-        name: "description",
-        content:
-          "Engineering Precision. Creative Expression. Portfolio of Arunkumar K — civil engineering, architectural design, and graphic design.",
-      },
       { name: "author", content: "Arunkumar K" },
       { name: "theme-color", content: "#0a0a0f" },
-      { property: "og:title", content: "Arunkumar K — Civil Engineer · Architectural Designer · Graphic Designer" },
-      { property: "og:description", content: "Engineering Precision. Creative Expression. Portfolio of Arunkumar K — civil engineering, architectural design, and graphic design." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Arunkumar K — Civil Engineer · Architectural Designer · Graphic Designer" },
-      { name: "description", content: "Engineering Precision. Creative Expression. Portfolio of Arunkumar K — civil engineering, architectural design, and graphic design." },
-      { name: "twitter:description", content: "Engineering Precision. Creative Expression. Portfolio of Arunkumar K — civil engineering, architectural design, and graphic design." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/567b66c0-2d80-4bdf-ae27-380148623381" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/567b66c0-2d80-4bdf-ae27-380148623381" },
+      { name: "format-detection", content: "telephone=no" },
+      { property: "og:site_name", content: "ARUNKUMAR K" },
+      { property: "og:locale", content: "en_IN" },
+      // Google Search Console verification (replace value once you have it):
+      // { name: "google-site-verification", content: "REPLACE_WITH_YOUR_VERIFICATION_CODE" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -116,12 +106,74 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": "https://arunkuamr-k.lovable.app/#person",
+              name: "Arunkumar K",
+              alternateName: "ARUNKUMAR K",
+              jobTitle: "Civil Engineer, Architectural Designer & Graphic Designer",
+              url: "https://arunkuamr-k.lovable.app",
+              email: "mailto:arunkumar968814@gmail.com",
+              telephone: "+91-8072582553",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Chennai",
+                addressRegion: "Tamil Nadu",
+                addressCountry: "IN",
+              },
+              sameAs: ["https://instagram.com/arun_kumar_57_"],
+              knowsAbout: [
+                "Civil Engineering",
+                "Architectural Design",
+                "AutoCAD",
+                "Revit",
+                "SketchUp",
+                "Enscape",
+                "D5 Render",
+                "Graphic Design",
+                "Brand Identity",
+                "Packaging Design",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://arunkuamr-k.lovable.app/#website",
+              url: "https://arunkuamr-k.lovable.app",
+              name: "ARUNKUMAR K — Portfolio",
+              publisher: { "@id": "https://arunkuamr-k.lovable.app/#person" },
+              inLanguage: "en-IN",
+            },
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://arunkuamr-k.lovable.app/#service",
+              name: "ARUNKUMAR K — Engineering & Design Services",
+              provider: { "@id": "https://arunkuamr-k.lovable.app/#person" },
+              areaServed: "IN",
+              serviceType: [
+                "Architectural Planning & Drafting",
+                "3D Architectural Visualization",
+                "Graphic Design",
+                "Brand Identity Design",
+                "Packaging Design",
+              ],
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
+
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

@@ -8,8 +8,32 @@ import { ProjectCard } from "@/components/project-card";
 import { useEngineeringProjects, useGraphicProjects, useApprovedReviews } from "@/lib/data";
 import { useBrandTheme } from "@/lib/brand-theme";
 import { useEffect } from "react";
+import { seoMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/")({ component: Home });
+const HOME_TITLE = "ARUNKUMAR K | Civil Engineer, Architectural Designer & Graphic Designer";
+const HOME_DESC =
+  "Portfolio of Arunkumar K — civil engineering, architectural planning & visualization (AutoCAD, Revit, SketchUp, Enscape, D5 Render) and graphic design (brand identity, packaging, social). Based in Chennai, India.";
+
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => {
+    const seo = seoMeta({
+      path: "/",
+      title: HOME_TITLE,
+      description: HOME_DESC,
+      keywords:
+        "Arunkumar K, civil engineer Chennai, architectural designer, graphic designer, AutoCAD, Revit, SketchUp, Enscape, D5 Render, brand identity, packaging design, portfolio",
+    });
+    return {
+      meta: seo.meta,
+      links: [
+        ...seo.links,
+        { rel: "preload", as: "image", href: profileImg, fetchpriority: "high" },
+      ],
+    };
+  },
+});
+
 
 function Home() {
   const { setTheme } = useBrandTheme();

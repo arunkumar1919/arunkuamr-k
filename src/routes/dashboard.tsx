@@ -23,11 +23,28 @@ function Dashboard() {
   const [tab, setTab] = useState<Tab>("engineering");
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) nav({ to: "/owner" });
-      else setReady(true);
-    });
+    (async () => {
+      const { data: sess } = await supabase.auth.getSession();
+      if (!sess.session) {
+        nav({ to: "/owner" });
+        return;
+      }
+      const { data: roleRow } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", sess.session.user.id)
+        .eq("role", "owner")
+        .maybeSingle();
+      if (!roleRow) {
+        await supabase.auth.signOut();
+        toast.error("This account is not authorized.");
+        nav({ to: "/owner" });
+        return;
+      }
+      setReady(true);
+    })();
   }, [nav]);
+
 
   if (!ready) return <div className="pt-40 text-center text-sm text-muted-foreground">Loading…</div>;
 

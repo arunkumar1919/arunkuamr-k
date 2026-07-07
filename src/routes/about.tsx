@@ -7,7 +7,17 @@ import { GraduationCap, MapPin, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   component: About,
-  head: () => ({ meta: [{ title: "About — Arunkumar K" }] }),
+  head: () => {
+    const { seoMeta } = require("@/lib/seo") as typeof import("@/lib/seo");
+    return seoMeta({
+      path: "/about",
+      title: "About | ARUNKUMAR K — Civil Engineer & Designer",
+      description:
+        "About Arunkumar K — civil engineer, architectural designer & graphic designer based in Chennai. Background, disciplines, and design philosophy.",
+      keywords: "about Arunkumar K, civil engineer biography, architectural designer Chennai, graphic designer portfolio",
+    });
+  },
+
 });
 
 function About() {

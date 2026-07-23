@@ -4,8 +4,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Lock } from "lucide-react";
 
+function safeNext(next: unknown): string | null {
+  if (typeof next !== "string") return null;
+  // Same-origin relative path only.
+  if (!next.startsWith("/") || next.startsWith("//")) return null;
+  return next;
+}
+
 export const Route = createFileRoute("/owner")({
   component: OwnerLogin,
+  validateSearch: (s: Record<string, unknown>) => ({
+    next: typeof s.next === "string" ? s.next : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Owner Login" },
@@ -18,15 +28,20 @@ export const Route = createFileRoute("/owner")({
 
 function OwnerLogin() {
   const nav = useNavigate();
+  const { next } = Route.useSearch();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) nav({ to: "/dashboard" });
+      if (data.session) {
+        const dest = safeNext(next);
+        if (dest) window.location.assign(dest);
+        else nav({ to: "/dashboard" });
+      }
     });
-  }, [nav]);
+  }, [nav, next]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,7 +50,9 @@ function OwnerLogin() {
     setBusy(false);
     if (error) return toast.error(error.message);
     toast.success("Welcome back.");
-    nav({ to: "/dashboard" });
+    const dest = safeNext(next);
+    if (dest) window.location.assign(dest);
+    else nav({ to: "/dashboard" });
   }
 
   return (
